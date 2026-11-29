@@ -2,6 +2,8 @@
 
 Una pagina che mette a confronto tutte le fonti italiane sui femminicidi (Istat, Viminale, Osservatorio di Non Una di Meno, Casa delle donne di Bologna, Eures). Per ogni fonte mostra che cosa conta, come lo conta, quando pubblica e come i numeri cambiano tra una versione e l'altra.
 
+**Il sito:** https://murbleandeee.github.io/femminicidiaconfronto-/
+
 Se tu o qualcuno che conosci subisce violenza: **1522**, numero gratuito antiviolenza e stalking, attivo giorno e notte.
 
 ## Struttura
