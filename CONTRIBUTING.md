@@ -10,10 +10,11 @@ Ogni dato deve avere:
 - la data di pubblicazione del documento;
 - la pagina o la tabella in cui si trova il numero.
 
-Non accettiamo nomi di vittime, dettagli dei singoli casi o informazioni che permettano di identificare persone.
+Non accetto nomi di vittime, dettagli dei singoli casi o informazioni che permettano di identificare persone.
 
 ## Proporre una modifica al codice
 
 1. Apri una pull request: i test girano in automatico, ma nulla viene pubblicato finché la modifica non è approvata e unita al ramo principale.
-2. Prima di inviarla esegui `python -I scripts/calcoli.py`, `python -I scripts/build.py` e `python -I tests/test_pagina.py`.
-3. Non scrivere numeri a mano nella pagina: usa `data-v` o `data-d` (vedi README).
+2. Prima di inviarla esegui `python scripts/calcoli.py`, `python scripts/build.py` e `python -m pytest` (vedi README).
+3. Non scrivere numeri a mano nella pagina: nel template `site/index.html.j2` prendili dai dati o dai calcoli.
+4. Nel JavaScript non costruire HTML da testo (`innerHTML` e simili): ESLint lo segnala e sul sito pubblico il browser lo blocca.

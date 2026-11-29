@@ -1,3 +1,5 @@
+# Propone aggiornamenti delle dipendenze una volta al mese, come pull request da controllare.
+# Per Python, dopo un aggiornamento va rigenerato requirements.txt con pip-compile (vedi requirements.in).
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -5,6 +7,10 @@ updates:
     schedule:
       interval: monthly
   - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
     directory: /
     schedule:
       interval: monthly

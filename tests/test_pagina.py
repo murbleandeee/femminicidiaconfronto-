@@ -1,149 +1,226 @@
-"""Test della pagina: python3 tests/test_pagina.py  (richiede playwright e Chromium)
+"""La pagina generata in _site/, aperta in un browser vero.
 
-1. Nessun errore JavaScript.
-2. Ogni numero visibile nel testo esiste nei dati, nei calcoli o in una breve lista di
-   eccezioni dichiarate (date, articoli di legge, il 1522). Un numero scritto a mano
-   che non corrisponde ai dati fa fallire il test.
-3. Le cifre chiave in alto coincidono con il CSV, nessun numero legato ai dati è vuoto,
-   ogni link interno porta a una sezione che esiste.
-5. Con i caratteri del browser al 200% e con l'alto contrasto di Windows la pagina resta leggibile.
-4. Senza JavaScript i numeri ci sono già, identici a quelli scritti dal JavaScript.
-5. Nessuno scorrimento orizzontale a 390 e 1280 pixel, in tema chiaro e scuro.
+Prima: python3 scripts/calcoli.py && python3 scripts/build.py [--pubblica]
+Il browser si sceglie con BROWSER=chromium|firefox|webkit (predefinito chromium);
+CHROME_PATH indica un Chrome già installato, se serve.
 """
-import asyncio, csv, json, os, re, sys, http.server, threading, functools
-from playwright.async_api import async_playwright
+import functools
+import http.server
+import json
+import os
+import re
+import threading
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-DATA = os.path.join(ROOT, "data")
-CHROME = os.environ.get("CHROME_PATH")  # facoltativo
-BROWSER = os.environ.get("BROWSER", "chromium")  # chromium, firefox o webkit
+import pytest
+from playwright.sync_api import sync_playwright
 
-def rows(name):
-    with open(os.path.join(DATA, name), newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
-obs, ver = rows("osservazioni.csv"), rows("versioni.csv")
-with open(os.path.join(DATA, "calcoli.json"), encoding="utf-8") as f:
-    calc = json.load(f)
+from dati import ROOT, carica
 
-allowed = set()
-def add(x):
-    try:
-        f = float(x)
-    except (TypeError, ValueError):
-        return
-    for d in (0, 1, 2, 3):
-        allowed.add(round(f, d))
-    allowed.add(round(abs(f), 1))
-def walk(o):
-    if isinstance(o, dict):
-        for v in o.values(): walk(v)
-    elif isinstance(o, list):
-        for v in o: walk(v)
-    elif isinstance(o, (int, float)) and not isinstance(o, bool):
-        add(o)
-for r in obs:
-    add(r["valore"])
-    for n in re.findall(r"\d+(?:[.,]\d+)?", r["note"]):  # numeri citati nelle note dei dati
-        add(n.replace(",", "."))
-for r in ver: add(r["valore"])
-walk(calc)
-# Eccezioni dichiarate: anni, articoli e numeri di legge, il numero 1522, unità (100mila, 95%).
-EXCEPT = set(range(1990, 2031)) | {577, 181, 1522, 100, 95}
-# I numeri da 1 a 31 passano solo se sono un giorno ("25 novembre"), una pagina o una versione:
-# così un piccolo numero scritto a mano nel testo non sfugge al controllo.
+SITO = ROOT / "_site"
+BROWSER = os.environ.get("BROWSER", "chromium")
+CHROMIUM = BROWSER == "chromium"
+
+# Numeri ammessi senza venire dai dati: anni, articoli e numeri di legge, il 1522,
+# le unità (100mila, 95%) e l'algoritmo dell'impronta digitale (SHA-256).
+ECCEZIONI = set(range(1990, 2031)) | {577, 181, 1522, 100, 95, 256}
+# Da 1 a 31 solo se sono un giorno, una pagina, una figura o una versione: così un numero
+# piccolo scritto a mano nel testo non sfugge al controllo
 MESI = "gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre"
-PICCOLI_OK = re.compile(rf"(?:\b(?:pagina|pagine|versione|e)\s+$)|(?:^\s*(?:°\s*)?(?:{MESI})\b)", re.I)
+PICCOLO_PRIMA = re.compile(r"\b(?:pagina|pagine|p\.|figura|versione|e)\s+$", re.I)
+PICCOLO_DOPO = re.compile(rf"^\s*(?:°\s*)?(?:{MESI})\b", re.I)
 
-async def main():
-    class Quiet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a): pass
-    handler = functools.partial(Quiet, directory=ROOT)
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    url = f"http://127.0.0.1:{srv.server_address[1]}/index.html"
-    fails = []
-    async with async_playwright() as p:
-        kw = {"executable_path": CHROME, "args": ["--no-sandbox"]} if CHROME and BROWSER == "chromium" else {}
-        b = await getattr(p, BROWSER).launch(**kw)
-        # Senza JavaScript i numeri devono esserci già, e uguali a quelli dei dati
-        ctx = await b.new_context(java_script_enabled=False)
-        pg = await ctx.new_page()
-        await pg.goto(url)
-        empty = await pg.evaluate("[...document.querySelectorAll('[data-v],[data-d],[data-y],[data-a],#upd')].filter(e => !e.textContent.trim()).map(e => e.outerHTML.slice(0, 60))")
-        if empty:
-            fails.append(f"senza JavaScript {len(empty)} numeri sono vuoti, per esempio {empty[0]}")
-        nojs = await pg.evaluate("[...document.querySelectorAll('[data-v],[data-d],[data-y],[data-a]')].map(e => e.textContent)")
-        await ctx.close()
-        # Caratteri grandi impostati nel browser: niente scorrimento orizzontale
-        ctx = await b.new_context(viewport={"width": 390, "height": 844})
-        pg = await ctx.new_page()
-        await pg.goto(url)
-        await pg.add_style_tag(content="html{font-size:200%}")
-        await pg.wait_for_timeout(300)
-        sw = await pg.evaluate("document.documentElement.scrollWidth")
-        if sw > 390:
-            fails.append(f"caratteri al 200%: scorrimento orizzontale ({sw}px)")
-        fissi = await pg.evaluate("[...document.querySelectorAll('p, .small, .lab, .key, button, .nav a')].filter(e => parseFloat(getComputedStyle(e).fontSize) < 24).map(e => e.className || e.tagName).slice(0, 5)")
-        if fissi:
-            fails.append(f"caratteri al 200%: testi che non si ingrandiscono, per esempio {fissi}")
-        await ctx.close()
-        # Alto contrasto di Windows (solo Chromium lo simula): i cerchi restano distinguibili
-        if BROWSER == "chromium":
-            ctx = await b.new_context(viewport={"width": 1280, "height": 900}, forced_colors="active")
-            pg = await ctx.new_page()
-            await pg.goto(url)
-            await pg.wait_for_timeout(300)
-            colori = await pg.evaluate("new Set([...document.querySelectorAll('#dots .d')].map(e => getComputedStyle(e).backgroundColor)).size")
-            if colori < 4:
-                fails.append(f"alto contrasto: i cerchi hanno solo {colori} colori, i gruppi non si distinguono")
-            await ctx.close()
-        for w, h, scheme in [(1280, 900, "light"), (390, 844, "light"), (390, 844, "dark")]:
-            pg = await b.new_page(viewport={"width": w, "height": h}, color_scheme=scheme)
-            errs = []
-            pg.on("pageerror", lambda e: errs.append(str(e)))
-            pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-            await pg.goto(url)
-            await pg.wait_for_timeout(800)
-            if errs:
-                fails.append(f"{w}px {scheme}: errori JS {errs}")
-            sw = await pg.evaluate("document.documentElement.scrollWidth")
-            if sw > w:
-                fails.append(f"{w}px {scheme}: scorrimento orizzontale ({sw}px)")
-            if w == 1280 and scheme == "light":
-                text = await pg.evaluate("""() => { const out = [];
-                    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-                    while (w.nextNode()) { const n = w.currentNode;
-                      if (n.parentElement.closest('[data-notest],script,style,svg')) continue;
-                      out.push(n.textContent); }
-                    return out.join(' | '); }""")
-                for m in re.finditer(r"\d+(?:\.\d{3})*(?:,\d+)?", text):
-                    s = m.group(0)
-                    v = float(s.replace(".", "").replace(",", "."))
-                    if v in EXCEPT or v in allowed:
-                        continue
-                    if v.is_integer() and 1 <= v <= 31 and (PICCOLI_OK.search(text[max(0, m.start() - 12):m.start()]) or PICCOLI_OK.search(text[m.end():m.end() + 14])):
-                        continue
-                    ctx = text[max(0, m.start() - 40): m.end() + 20].replace("\n", " ")
-                    fails.append(f"numero non presente nei dati: {s}  ...{ctx}...")
-                js = await pg.evaluate("[...document.querySelectorAll('[data-v],[data-d],[data-y],[data-a]')].map(e => e.textContent)")
-                diff = [(a, b) for a, b in zip(nojs, js) if a != b]
-                if diff or len(js) != len(nojs):
-                    fails.append(f"numeri diversi con e senza JavaScript, per esempio {diff[:3]}")
-                hero = await pg.evaluate("[...document.querySelectorAll('.fig1 .num')].map(e => e.innerText)")
-                by = {r["id"]: r["valore"] for r in obs}
-                if hero[0].strip() != by["IST-2024-DU"] or hero[2].strip() != by["IST-2024-PAR"]:
-                    fails.append(f"cifre chiave diverse dal CSV: {hero}")
-                empty = await pg.evaluate("[...document.querySelectorAll('[data-v],[data-d],[data-y]')].filter(e => !e.textContent.trim() || /NaN|undefined/.test(e.textContent)).length")
-                if empty:
-                    fails.append(f"{empty} numeri legati ai dati sono vuoti")
-                dead = await pg.evaluate("[...document.querySelectorAll('a[href^=\"#\"]')].map(a => a.getAttribute('href')).filter(h => h.length > 1 && !document.getElementById(h.slice(1)))")
-                if dead:
-                    fails.append(f"link interni senza destinazione: {sorted(set(dead))}")
-            await pg.close()
-        await b.close()
-    srv.shutdown()
-    if fails:
-        print("TEST FALLITI:\n- " + "\n- ".join(fails)); sys.exit(1)
-    print(f"Tutti i test superati ({BROWSER})")
 
-asyncio.run(main())
+def numeri_dei_dati():
+    """Ogni numero che compare nei dati, nei calcoli o nei testi dei file di dati."""
+    d = carica()
+    with open(ROOT / "data" / "calcoli.json", encoding="utf-8") as f:
+        calcoli = json.load(f)
+    ammessi = set()
+
+    def aggiungi(x):
+        # Il numero com'è e arrotondato ai decimali con cui la pagina lo mostra; mai all'intero,
+        # altrimenti qualunque intero vicino a un margine del caso sembrerebbe lecito
+        f = float(x)
+        ammessi.update(round(v, cifre) for v in (f, abs(f)) for cifre in (1, 2, 3))
+
+    def visita(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                visita(v)
+        elif isinstance(o, list):
+            for v in o:
+                visita(v)
+        elif isinstance(o, int | float) and not isinstance(o, bool):
+            aggiungi(o)
+        elif isinstance(o, str):
+            for n in re.findall(r"\d+(?:[.,]\d+)?", o):
+                aggiungi(n.replace(",", "."))
+
+    visita(calcoli)
+    for confronto in calcoli["test_variazioni"].values():  # le probabilità scritte "N volte su 100"
+        ammessi.add(round(confronto["p_value"] * 100))
+    # Dai file di dati: i valori e i numeri citati nei titoli dei documenti e nelle note (non le date)
+    visita([str(r[k]) for nome in ("osservazioni", "versioni") for r in d[nome] for k in ("valore", "documento", "note") if r.get(k) is not None])
+    visita(d["pacchetto"]["version"])
+    return ammessi
+
+
+@pytest.fixture(scope="session")
+def indirizzo():
+    if not (SITO / "index.html").exists():
+        pytest.fail("Manca _site/: esegui prima scripts/build.py")
+
+    class Silenzioso(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *argomenti):
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Silenzioso, directory=SITO))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{server.server_address[1]}/index.html"
+    server.shutdown()
+
+
+@pytest.fixture(scope="session")
+def browser():
+    with sync_playwright() as p:
+        opzioni = {"executable_path": os.environ["CHROME_PATH"], "args": ["--no-sandbox"]} if CHROMIUM and os.environ.get("CHROME_PATH") else {}
+        b = getattr(p, BROWSER).launch(**opzioni)
+        yield b
+        b.close()
+
+
+@pytest.fixture
+def apri(browser, indirizzo):
+    """Apre la pagina e raccoglie gli errori: eccezioni JavaScript, errori in console, risorse mancanti."""
+    contesti = []
+
+    def _apri(**opzioni):
+        contesto = browser.new_context(**opzioni)
+        contesti.append(contesto)
+        pagina = contesto.new_page()
+        pagina.errori = []
+        pagina.on("pageerror", lambda e: pagina.errori.append(str(e)))
+        pagina.on("console", lambda m: pagina.errori.append(m.text) if m.type == "error" else None)
+        pagina.goto(indirizzo)
+        pagina.wait_for_load_state("networkidle")
+        return pagina
+
+    yield _apri
+    for c in contesti:
+        c.close()
+
+
+@pytest.mark.parametrize(("larghezza", "tema"), [(1280, "light"), (390, "light"), (390, "dark"), (320, "light")])
+def test_nessun_errore_e_niente_scorrimento_orizzontale(apri, larghezza, tema):
+    pagina = apri(viewport={"width": larghezza, "height": 900}, color_scheme=tema)
+    assert pagina.errori == []
+    assert pagina.evaluate("document.documentElement.scrollWidth") <= larghezza
+
+
+def test_ogni_numero_viene_dai_dati(apri):
+    pagina = apri(viewport={"width": 1280, "height": 900})
+    testo = pagina.evaluate("""() => { const parti = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (w.nextNode()) if (!w.currentNode.parentElement.closest('[data-notest],script,style,svg')) parti.push(w.currentNode.textContent);
+        return parti.join(' | '); }""")
+    ammessi, estranei = numeri_dei_dati(), []
+    for m in re.finditer(r"\d+(?:\.\d{3})*(?:,\d+)?", testo):
+        v = float(m.group(0).replace(".", "").replace(",", "."))
+        if v in ECCEZIONI or v in ammessi:
+            continue
+        prima, dopo = testo[max(0, m.start() - 12):m.start()], testo[m.end():m.end() + 14]
+        if v.is_integer() and 1 <= v <= 31 and (PICCOLO_PRIMA.search(prima) or PICCOLO_DOPO.search(dopo)):
+            continue
+        estranei.append(f"{m.group(0)} in «…{testo[max(0, m.start() - 40):m.end() + 20]}…»")
+    assert estranei == [], "numeri che non vengono dai dati"
+
+
+def test_cifre_chiave_coincidono_con_i_dati(apri):
+    with open(ROOT / "data" / "calcoli.json", encoding="utf-8") as f:
+        anno = json.load(f)["derivati"]["ultimo_anno_istat"]
+    o = {r["id"]: str(r["valore"]) for r in carica()["osservazioni"]}
+    cifre = apri(viewport={"width": 1280, "height": 900}).locator(".fig1 .num").all_inner_texts()
+    assert cifre[0].strip() == o[f"IST-{anno}-DU"]
+    assert cifre[1].strip() == o[f"IST-{anno}-FEM"]
+    assert cifre[2].strip() == o[f"IST-{anno}-PAR"]
+
+
+def test_senza_javascript_il_contenuto_c_e_tutto(apri):
+    pagina = apri(viewport={"width": 1280, "height": 900}, java_script_enabled=False)
+    assert re.search(r"Nel \d{4} in Italia sono state uccise \d+ donne", pagina.locator("h1").inner_text())
+    vuoti = pagina.evaluate("[...document.querySelectorAll('.rows, tbody, .cards, .gaps, .readout, ul')].filter(e => !e.textContent.trim()).length")
+    assert vuoti == 0
+    assert pagina.locator("#cerchi .d").count() > 100
+
+
+def test_interazioni(apri):
+    pagina = apri(viewport={"width": 390, "height": 844})
+    with open(ROOT / "data" / "calcoli.json", encoding="utf-8") as f:
+        der = json.load(f)["derivati"]
+    accesi = lambda: pagina.locator("#cerchi .d:not(.off)").count()
+    pagina.click('button[data-livello="3"]')
+    partner = int(pagina.locator('button[data-livello="3"] b').inner_text())
+    assert accesi() == partner
+    assert pagina.locator('.readout p[data-livello="3"]').is_visible()
+    pagina.click('button[data-livello="0"]')
+    assert accesi() == pagina.locator("#cerchi .d").count()
+
+    for pulsante in pagina.locator("button[data-anno]").all():
+        pulsante.click()
+        anno = pulsante.get_attribute("data-anno")
+        assert pagina.locator(f'.pannello[data-anno="{anno}"]').is_visible()
+        assert pagina.locator(".pannello:visible").count() == 1
+        assert pagina.locator("#titolo-confronto").inner_text().startswith(anno)
+
+    pagina.focus("#grafico")
+    for _ in range(12):
+        pagina.keyboard.press("ArrowLeft")
+    assert pagina.locator("#lettura").inner_text().startswith(str(der["primo_anno_istat"]))
+    for _ in range(12):
+        pagina.keyboard.press("ArrowRight")
+    assert pagina.locator("#lettura").inner_text().startswith(str(der["ultimo_anno_viminale"]))
+    pagina.click('button[data-modo="r"]')
+    assert "0," in pagina.locator("#lettura").inner_text()
+    assert pagina.locator("#grafico polyline").count() == 3
+    assert pagina.errori == []
+
+
+def test_ogni_link_interno_porta_a_una_sezione(apri):
+    pagina = apri(viewport={"width": 1280, "height": 900})
+    morti = pagina.evaluate("""[...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href'))
+        .filter(h => h.length > 1 && !document.getElementById(h.slice(1)))""")
+    assert morti == []
+
+
+def test_caratteri_grandi(apri):
+    pagina = apri(viewport={"width": 390, "height": 844})
+    pagina.add_style_tag(content="html{font-size:200%}")
+    assert pagina.evaluate("document.documentElement.scrollWidth") <= 390
+    fissi = pagina.evaluate("""[...document.querySelectorAll('p, .small, .lab, .key, button, .nav a')]
+        .filter(e => parseFloat(getComputedStyle(e).fontSize) < 24).length""")
+    assert fissi == 0, "testi che non si ingrandiscono con le impostazioni del browser"
+
+
+@pytest.mark.skipif(not CHROMIUM, reason="solo Chromium simula l'alto contrasto di Windows")
+def test_alto_contrasto(apri):
+    pagina = apri(viewport={"width": 1280, "height": 900}, forced_colors="active")
+    colori = pagina.evaluate("new Set([...document.querySelectorAll('#cerchi .d')].map(e => getComputedStyle(e).backgroundColor)).size")
+    assert colori >= 4, "i gruppi di cerchi non si distinguono"
+
+
+def test_protezioni_della_versione_pubblica(apri):
+    pagina = apri(viewport={"width": 1280, "height": 900})
+    csp = pagina.evaluate("document.querySelector('meta[http-equiv=\"Content-Security-Policy\"]')?.content")
+    if not csp:
+        pytest.skip("build senza --pubblica")
+    assert "require-trusted-types-for 'script'" in csp
+    assert "script-src 'self'" in csp
+    if CHROMIUM:  # i Trusted Types sono applicati da Chromium
+        bloccato = pagina.evaluate("() => { try { document.body.insertAdjacentHTML('beforeend', '<b>x</b>'); return false; } catch { return true; } }")
+        assert bloccato, "la pagina accetta HTML costruito da testo"
+
+
+def test_descrizione_per_i_motori_di_ricerca(apri):
+    pagina = apri(viewport={"width": 1280, "height": 900})
+    dataset = json.loads(pagina.locator('script[type="application/ld+json"]').text_content())
+    assert dataset["@type"] == "Dataset"
+    assert all(d["contentUrl"].startswith("https://") for d in dataset["distribution"])

@@ -1,0 +1,19 @@
+# Configurazione degli strumenti. Il progetto non è un pacchetto da installare.
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+  "RUF001", "RUF002", "RUF003",  # testo italiano: apostrofi e lettere accentate sono voluti
+  "E731",  # le lambda brevi sono più leggibili di una funzione di una riga
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["build", "calcoli", "dati", "fonti", "immagini"]

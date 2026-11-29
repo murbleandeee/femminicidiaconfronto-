@@ -1,0 +1,119 @@
+{
+  "profile": "tabular-data-package",
+  "name": "femminicidi-contati-per-bene",
+  "title": "Femminicidi, contati per bene",
+  "description": "Quante donne vengono uccise in Italia e quanti di questi omicidi sono femminicidi, secondo l'Istat, il Ministero dell'Interno, Non Una di Meno, la Casa delle donne di Bologna ed Eures. Ogni numero ha accanto la sua fonte, la data di pubblicazione e le sue regole.",
+  "version": "2.0.0",
+  "created": "2026-11-28",
+  "homepage": "https://murbleandeee.github.io/femminicidiaconfronto-/",
+  "keywords": ["femminicidi", "violenza di genere", "omicidi", "Italia", "Istat", "Ministero dell'Interno", "dati aperti"],
+  "licenses": [{"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/", "title": "Creative Commons Attribution 4.0"}],
+  "contributors": [{"title": "Andrea Peruca", "email": "andrea.peruca@gmail.com", "role": "author"}],
+  "temporalCoverage": "2005/2026",
+  "resources": [
+    {
+      "name": "osservazioni",
+      "path": "data/osservazioni.csv",
+      "title": "Tutti i numeri",
+      "description": "Un numero per riga, con fonte, periodo, stato e documento da cui viene.",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": "id",
+        "fields": [
+          {"name": "id", "type": "string", "description": "Identificativo: fonte, anno o periodo, indicatore", "constraints": {"required": true, "unique": true, "pattern": "[A-Z]+-\\d{4}[A-Z0-9]*-[A-Z0-9]+"}},
+          {"name": "fonte", "type": "string", "constraints": {"required": true, "enum": ["istat", "viminale", "nudm", "casadonne", "eures"]}},
+          {"name": "indicatore", "type": "string", "constraints": {"required": true, "pattern": "[a-z0-9_]+"}},
+          {"name": "unita", "type": "string", "description": "vittime: numero di persone; per_100mila: tasso ogni 100mila donne", "constraints": {"required": true, "enum": ["vittime", "per_100mila"]}},
+          {"name": "anno", "type": "integer", "constraints": {"required": true, "minimum": 1990, "maximum": 2100}},
+          {"name": "periodo", "type": "string", "description": "Inizio e fine del periodo coperto", "constraints": {"required": true, "pattern": "\\d{4}-\\d{2}-\\d{2}/\\d{4}-\\d{2}-\\d{2}"}},
+          {"name": "anno_completo", "type": "integer", "description": "1 se il periodo copre tutto l'anno", "constraints": {"required": true, "enum": [0, 1]}},
+          {"name": "valore", "type": "number", "constraints": {"required": true, "minimum": 0}},
+          {"name": "stato", "type": "string", "constraints": {"required": true, "enum": ["consolidato", "provvisorio", "stima", "in_aggiornamento"]}},
+          {"name": "derivato", "type": "integer", "description": "1 se il numero è calcolato da percentuali pubblicate, non letto direttamente", "constraints": {"required": true, "enum": [0, 1]}},
+          {"name": "pubblicato", "type": "date", "constraints": {"required": true}},
+          {"name": "documento", "type": "string", "description": "Titolo del documento, con la pagina", "constraints": {"required": true}},
+          {"name": "url", "type": "string", "format": "uri", "constraints": {"required": true, "pattern": "https?://\\S+"}},
+          {"name": "url_originale", "type": "string", "format": "uri", "description": "Documento ufficiale, quando il numero è ripreso da un giornale", "constraints": {"pattern": "https?://\\S+"}},
+          {"name": "note", "type": "string"}
+        ]
+      }
+    },
+    {
+      "name": "versioni",
+      "path": "data/versioni.csv",
+      "title": "Le versioni",
+      "description": "Lo stesso numero come è stato pubblicato in momenti diversi.",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "fonte", "type": "string", "constraints": {"required": true, "enum": ["istat", "viminale", "nudm", "casadonne", "eures"]}},
+          {"name": "indicatore", "type": "string", "constraints": {"required": true, "pattern": "[a-z0-9_]+"}},
+          {"name": "anno", "type": "integer", "constraints": {"required": true, "minimum": 1990, "maximum": 2100}},
+          {"name": "valore", "type": "integer", "constraints": {"required": true, "minimum": 0}},
+          {"name": "versione", "type": "date", "description": "Data di pubblicazione di questa versione", "constraints": {"required": true}},
+          {"name": "documento", "type": "string", "constraints": {"required": true}},
+          {"name": "url", "type": "string", "format": "uri", "constraints": {"required": true, "pattern": "https?://\\S+"}}
+        ]
+      }
+    },
+    {
+      "name": "definizioni",
+      "path": "data/definizioni.csv",
+      "title": "Le definizioni",
+      "description": "Che cosa conta ogni indicatore, che cosa include ed esclude.",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": "indicatore",
+        "fields": [
+          {"name": "indicatore", "type": "string", "constraints": {"required": true, "unique": true, "pattern": "[a-z0-9_]+"}},
+          {"name": "nome", "type": "string", "constraints": {"required": true}},
+          {"name": "fonte", "type": "string", "description": "Una o più fonti separate da |", "constraints": {"required": true, "pattern": "[a-z]+(\\|[a-z]+)*"}},
+          {"name": "cosa_conta", "type": "string", "constraints": {"required": true}},
+          {"name": "cosa_include", "type": "string", "constraints": {"required": true}},
+          {"name": "cosa_esclude", "type": "string", "constraints": {"required": true}},
+          {"name": "metodo", "type": "string"},
+          {"name": "frequenza", "type": "string"},
+          {"name": "limiti", "type": "string", "constraints": {"required": true}}
+        ]
+      }
+    },
+    {
+      "name": "popolazione",
+      "path": "data/popolazione.csv",
+      "title": "La popolazione",
+      "description": "Donne residenti in Italia al 1° gennaio, per calcolare i tassi.",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": "anno",
+        "fields": [
+          {"name": "anno", "type": "integer", "constraints": {"required": true, "unique": true, "minimum": 1990, "maximum": 2100}},
+          {"name": "donne_residenti_1gen", "type": "integer", "constraints": {"required": true, "minimum": 1}},
+          {"name": "fonte", "type": "string", "constraints": {"required": true}},
+          {"name": "url", "type": "string", "format": "uri", "constraints": {"required": true, "pattern": "https?://\\S+"}},
+          {"name": "note", "type": "string"}
+        ]
+      }
+    },
+    {
+      "name": "documenti",
+      "path": "data/documenti.csv",
+      "title": "I documenti",
+      "description": "Impronta SHA-256 dei documenti PDF citati e la loro copia su Internet Archive, per dimostrare che sono quelli consultati.",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": "url",
+        "fields": [
+          {"name": "url", "type": "string", "format": "uri", "constraints": {"required": true, "unique": true, "pattern": "https?://\\S+"}},
+          {"name": "sha256", "type": "string", "constraints": {"pattern": "[0-9a-f]{64}"}},
+          {"name": "controllato", "type": "date", "description": "Ultimo giorno in cui il documento è stato scaricato e confrontato"},
+          {"name": "archivio", "type": "string", "format": "uri", "description": "Copia su Internet Archive", "constraints": {"pattern": "https://web\\.archive\\.org/\\S+"}}
+        ]
+      }
+    }
+  ]
+}

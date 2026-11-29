@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Se usi questi dati, cita così."
+title: "Femminicidi, contati per bene"
+abstract: "Quante donne vengono uccise in Italia e quanti di questi omicidi sono femminicidi, secondo l'Istat, il Ministero dell'Interno, Non Una di Meno, la Casa delle donne di Bologna ed Eures, con le regole di ciascuna fonte."
+type: dataset
+authors:
+  - family-names: Peruca
+    given-names: Andrea
+    email: andrea.peruca@gmail.com
+version: 2.0.0
+date-released: 2026-11-29
+license: CC-BY-4.0
+url: "https://murbleandeee.github.io/femminicidiaconfronto-/"
+repository-code: "https://github.com/murbleandeee/femminicidiaconfronto-"
+keywords:
+  - femminicidi
+  - violenza di genere
+  - Italia
+  - dati aperti

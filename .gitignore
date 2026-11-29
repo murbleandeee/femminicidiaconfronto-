@@ -1,8 +1,6 @@
 __pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+# il sito generato dalla build
 _site/
-shots/
-*.bak
-# generati dal workflow a ogni pubblicazione
-index.html
-og.png
-storia.png
