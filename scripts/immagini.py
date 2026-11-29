@@ -17,7 +17,7 @@ dots = "".join(f'<i style="background:{c}"></i>' * k for c, k in groups)
 fonts = "".join(
     f'@font-face{{font-family:"{f}";font-weight:{w};src:url("file://{ROOT}/fonts/{p}-latin-{w}-normal.woff2")}}'
     for f, p in [("Literata", "literata"), ("Source Sans 3", "source-sans-3")] for w in (400, 700))
-title = f"Nel {anno} in Italia sono state uccise {n('IST-2024-DU')} donne. Quante sono femminicidi?"
+title = f"Nel {anno} in Italia sono state uccise {n('IST-2024-DU')} donne. Quanti di questi omicidi sono femminicidi?"
 sub = (f"Da {n('IST-2024-PAR')} a {n('IST-2024-FEM')}: dipende da chi le conta. "
        "Tutte le fonti a confronto, con le loro regole.")
 legend = (f'<b style="color:#c1121f">{n("IST-2024-PAR")}</b> dal partner o dall\'ex · '

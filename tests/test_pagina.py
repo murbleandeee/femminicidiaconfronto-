@@ -6,7 +6,8 @@
    che non corrisponde ai dati fa fallire il test.
 3. Le cifre chiave in alto coincidono con il CSV, nessun numero legato ai dati è vuoto,
    ogni link interno porta a una sezione che esiste.
-4. Nessuno scorrimento orizzontale a 390 e 1280 pixel, in tema chiaro e scuro.
+4. Senza JavaScript i numeri ci sono già, identici a quelli scritti dal JavaScript.
+5. Nessuno scorrimento orizzontale a 390 e 1280 pixel, in tema chiaro e scuro.
 """
 import asyncio, csv, json, os, re, sys, http.server, threading, functools
 from playwright.async_api import async_playwright
@@ -62,6 +63,15 @@ async def main():
     async with async_playwright() as p:
         kw = {"executable_path": CHROME} if CHROME else {}
         b = await p.chromium.launch(args=["--no-sandbox"], **kw)
+        # Senza JavaScript i numeri devono esserci già, e uguali a quelli dei dati
+        ctx = await b.new_context(java_script_enabled=False)
+        pg = await ctx.new_page()
+        await pg.goto(url)
+        empty = await pg.evaluate("[...document.querySelectorAll('[data-v],[data-d],[data-y],[data-a]')].filter(e => !e.textContent.trim()).map(e => e.outerHTML.slice(0, 60))")
+        if empty:
+            fails.append(f"senza JavaScript {len(empty)} numeri sono vuoti, per esempio {empty[0]}")
+        nojs = await pg.evaluate("[...document.querySelectorAll('[data-v],[data-d],[data-y],[data-a]')].map(e => e.textContent)")
+        await ctx.close()
         for w, h, scheme in [(1280, 900, "light"), (390, 844, "light"), (390, 844, "dark")]:
             pg = await b.new_page(viewport={"width": w, "height": h}, color_scheme=scheme)
             errs = []
@@ -90,6 +100,10 @@ async def main():
                         continue
                     ctx = text[max(0, m.start() - 40): m.end() + 20].replace("\n", " ")
                     fails.append(f"numero non presente nei dati: {s}  ...{ctx}...")
+                js = await pg.evaluate("[...document.querySelectorAll('[data-v],[data-d],[data-y],[data-a]')].map(e => e.textContent)")
+                diff = [(a, b) for a, b in zip(nojs, js) if a != b]
+                if diff or len(js) != len(nojs):
+                    fails.append(f"numeri diversi con e senza JavaScript, per esempio {diff[:3]}")
                 hero = await pg.evaluate("[...document.querySelectorAll('.fig1 .num')].map(e => e.innerText)")
                 by = {r["id"]: r["valore"] for r in obs}
                 if hero[0].strip() != by["IST-2024-DU"] or hero[2].strip() != by["IST-2024-PAR"]:

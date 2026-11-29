@@ -7,6 +7,7 @@ Senza --pubblica: versione per l'anteprima su claude.ai, che inserisce propri sc
 Si ferma con un errore se i dati non passano i controlli di base.
 """
 import argparse, base64, csv, hashlib, json, os, re, sys
+from html import escape as html_escape
 
 ap = argparse.ArgumentParser(description="Costruisce index.html da template.html e dai dati.")
 ap.add_argument("--pubblica", action="store_true", help="versione per il sito pubblico, con Content Security Policy e CSV scaricabili")
@@ -95,8 +96,23 @@ blob = {"obs": obs, "ver": ver, "def": defs, "pop": pop, "calc": calc}
 # Ogni "<" diventa \u003c: i dati non possono chiudere il tag <script> né aprire commenti HTML
 s = json.dumps(blob, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 html = tpl.replace("__DATA__", s)
+
+# I numeri vengono scritti già nella pagina, come li scriverebbe il JavaScript:
+# così li vedono anche motori di ricerca, lettori di articoli e chi ha il JavaScript spento.
+def fmt(x):
+    """Come fmt() nella pagina: separatore delle migliaia "." e decimali "," con le cifre del dato."""
+    raw = str(x)
+    dec = len(raw.split(".")[1]) if re.fullmatch(r"-?\d+\.\d+", raw) else 0
+    return f"{float(raw):,.{dec}f}".replace(",", "\0").replace(".", ",").replace("\0", ".")
+
+BY = {r["id"]: r for r in obs}
+DER = calc["derivati"]
+FILL = {"v": lambda k: fmt(BY[k]["valore"]), "y": lambda k: BY[k]["anno"], "d": lambda k: fmt(DER[k]), "a": lambda k: str(DER[k])}
+html = re.sub(r'(<(\w+)\b[^>]*?\bdata-([vyda])="([^"]+)"[^>]*>)(</\2>)',
+              lambda m: m.group(1) + html_escape(FILL[m.group(3)](m.group(4))) + m.group(5), html)
+html = re.sub(r'<a data-href="([^"]+)">', lambda m: f'<a data-href="{m.group(1)}" href="{html_escape(BY[m.group(1)]["url"])}">', html)
 TITLE = "Femminicidi, contati per bene"
-DESC = "Quante donne vengono uccise in Italia e quante sono femminicidi? Tutte le fonti a confronto, con le loro regole."
+DESC = "Quante donne vengono uccise in Italia, e quanti di questi omicidi sono femminicidi? Tutte le fonti a confronto, con le loro regole."
 social = f'<meta property="og:type" content="website">\n<meta property="og:locale" content="it_IT">\n<meta property="og:title" content="{TITLE}">\n<meta property="og:description" content="{DESC}">'
 downloads = ""
 if args.pubblica:

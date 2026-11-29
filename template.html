@@ -147,8 +147,8 @@ pre{overflow-x:auto;font-size:13px;background:var(--soft);padding:12px;border-ra
 <header class="band top"><div class="wrap">
 <div class="hero">
 <div>
-<h1>Nel <span data-y="IST-2024-DU"></span> in Italia sono state uccise <span data-v="IST-2024-DU"></span> donne. Quante sono femminicidi? Dipende da chi le conta.</h1>
-<p class="lede">Ogni numero di questa pagina è una donna uccisa. Contarle bene è il primo passo per proteggere le altre. Cinque enti le contano, ognuno con una regola diversa: per questo i numeri non coincidono, anche se nessuno è sbagliato.</p>
+<h1>Nel <span data-y="IST-2024-DU"></span> in Italia sono state uccise <span data-v="IST-2024-DU"></span> donne. Quanti di questi omicidi sono femminicidi? Dipende da chi fa il conto.</h1>
+<p class="lede">Dietro questi numeri ci sono donne uccise, e contarle bene è il primo passo per proteggere le altre. In Italia le contano cinque fonti diverse, ognuna con le sue regole. Per questo i numeri non coincidono, anche quando sono tutti corretti.</p>
 <p class="upd">Dati aggiornati al <span id="upd"></span>.</p>
 </div>
 <div class="figs">
@@ -547,7 +547,7 @@ part("In breve", () => {
 const tv = T.viminale_donne_uccise, tvYrs = tv.anni;
 $("breveList").innerHTML = [
  `In Italia le donne uccise sono tra ${fmt(DER.donne_min)} e ${fmt(DER.donne_max)} all'anno dal ${DER.primo_anno_istat} (Istat). Quelle uccise dal partner o dall'ex sono tra ${fmt(DER.partner_min)} e ${fmt(DER.partner_max)}.`,
- `Quante siano femminicidi dipende dalla regola: per il ${BY["IST-2024-DU"].anno} si va da ${fmt(V("IST-2024-PAR"))}, se si contano solo le donne uccise dal partner o dall'ex, a ${fmt(V("IST-2024-FEM"))} con la regola dell'Istat.`,
+ `Quanti di questi omicidi siano femminicidi dipende dalla regola: per il ${BY["IST-2024-DU"].anno} si va da ${fmt(V("IST-2024-PAR"))}, se si contano solo le donne uccise dal partner o dall'ex, a ${fmt(V("IST-2024-FEM"))} con la regola dell'Istat.`,
  tv.significativa_5pct ? `Il ${tv.a < tv.da ? "calo" : "aumento"} delle donne uccise tra il ${tvYrs[0]} e il ${tvYrs[1]}, annunciato dal Ministero dell'Interno, è più grande di quanto il caso possa spiegare.` : `Il ${tv.a < tv.da ? "calo" : "aumento"} delle donne uccise tra il ${tvYrs[0]} e il ${tvYrs[1]}, annunciato dal Ministero dell'Interno, può essere dovuto al caso: con numeri così piccoli, variazioni simili capitano anche senza un cambiamento reale.`,
  `Con il nuovo reato di femminicidio, solo ${fmt(DER.quota_legale_q3_2026_pct)} omicidi di donne su 100 vengono trattati come tali (gennaio-settembre 2026).`,
  `Nessuna fonte ufficiale pubblica quante vittime avevano già denunciato, quanti figli restano orfani e quante donne sopravvivono a un tentato femminicidio.`
