@@ -1,0 +1,8 @@
+__pycache__/
+_site/
+shots/
+*.bak
+# generati dal workflow a ogni pubblicazione
+index.html
+og.png
+storia.png

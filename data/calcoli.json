@@ -1,0 +1,715 @@
+{
+ "derivati": {
+  "primo_anno_istat": 2019,
+  "ultimo_anno_istat": 2024,
+  "ultimo_anno_viminale": 2025,
+  "partner_min": 61,
+  "partner_max": 70,
+  "donne_min": 111,
+  "donne_max": 126,
+  "q3_2026_partner_non_femminicidio": 23,
+  "quota_legale_q3_2026_pct": 22,
+  "istat_non_classificati": 10,
+  "istat_famiglia_coppia": 99,
+  "istat_altri_autori": 17,
+  "tasso_donne_nostro": 0.385,
+  "tasso_partner_nostro": 0.206,
+  "semiampiezza_caso_femminicidi": 20,
+  "pop_var_max_pct": 0.5,
+  "cdd_min": 84,
+  "cdd_max": 134,
+  "rischio_anziane_volte": 2.1
+ },
+ "dispersione": {
+  "anni": [
+   2019,
+   2024
+  ],
+  "donne_uccise": {
+   "media": 117.5,
+   "chi2": 1.03,
+   "gdl": 5,
+   "p_value": 0.96
+  },
+  "femminicidi_stima_onu": {
+   "media": 103.0,
+   "chi2": 0.74,
+   "gdl": 5,
+   "p_value": 0.981
+  },
+  "uccise_da_partner_ex": {
+   "media": 65.2,
+   "chi2": 1.03,
+   "gdl": 5,
+   "p_value": 0.96
+  }
+ },
+ "serie": {
+  "casadonne:femminicidi_stampa": [
+   {
+    "anno": 2005,
+    "valore": 84,
+    "ic_n_basso": 67.0,
+    "ic_n_alto": 104.0
+   },
+   {
+    "anno": 2006,
+    "valore": 102,
+    "ic_n_basso": 83.2,
+    "ic_n_alto": 123.8
+   },
+   {
+    "anno": 2007,
+    "valore": 103,
+    "ic_n_basso": 84.1,
+    "ic_n_alto": 124.9
+   },
+   {
+    "anno": 2008,
+    "valore": 113,
+    "ic_n_basso": 93.1,
+    "ic_n_alto": 135.9
+   },
+   {
+    "anno": 2009,
+    "valore": 121,
+    "ic_n_basso": 100.4,
+    "ic_n_alto": 144.6
+   },
+   {
+    "anno": 2010,
+    "valore": 129,
+    "ic_n_basso": 107.7,
+    "ic_n_alto": 153.3
+   },
+   {
+    "anno": 2011,
+    "valore": 130,
+    "ic_n_basso": 108.6,
+    "ic_n_alto": 154.4
+   },
+   {
+    "anno": 2012,
+    "valore": 126,
+    "ic_n_basso": 105.0,
+    "ic_n_alto": 150.0
+   },
+   {
+    "anno": 2013,
+    "valore": 134,
+    "ic_n_basso": 112.3,
+    "ic_n_alto": 158.7
+   },
+   {
+    "anno": 2014,
+    "valore": 115,
+    "ic_n_basso": 94.9,
+    "ic_n_alto": 138.0
+   },
+   {
+    "anno": 2015,
+    "valore": 117,
+    "ic_n_basso": 96.8,
+    "ic_n_alto": 140.2
+   },
+   {
+    "anno": 2016,
+    "valore": 121,
+    "ic_n_basso": 100.4,
+    "ic_n_alto": 144.6
+   },
+   {
+    "anno": 2017,
+    "valore": 112,
+    "ic_n_basso": 92.2,
+    "ic_n_alto": 134.8
+   },
+   {
+    "anno": 2018,
+    "valore": 115,
+    "ic_n_basso": 94.9,
+    "ic_n_alto": 138.0
+   },
+   {
+    "anno": 2019,
+    "valore": 95,
+    "ic_n_basso": 76.9,
+    "ic_n_alto": 116.1,
+    "tasso": 0.31,
+    "ic_basso": 0.25,
+    "ic_alto": 0.378
+   },
+   {
+    "anno": 2020,
+    "valore": 102,
+    "ic_n_basso": 83.2,
+    "ic_n_alto": 123.8,
+    "tasso": 0.333,
+    "ic_basso": 0.272,
+    "ic_alto": 0.405
+   },
+   {
+    "anno": 2021,
+    "valore": 106,
+    "ic_n_basso": 86.8,
+    "ic_n_alto": 128.2,
+    "tasso": 0.349,
+    "ic_basso": 0.286,
+    "ic_alto": 0.422
+   },
+   {
+    "anno": 2022,
+    "valore": 113,
+    "ic_n_basso": 93.1,
+    "ic_n_alto": 135.9,
+    "tasso": 0.374,
+    "ic_basso": 0.308,
+    "ic_alto": 0.45
+   },
+   {
+    "anno": 2023,
+    "valore": 115,
+    "ic_n_basso": 94.9,
+    "ic_n_alto": 138.0,
+    "tasso": 0.381,
+    "ic_basso": 0.315,
+    "ic_alto": 0.457
+   }
+  ],
+  "istat:donne_uccise": [
+   {
+    "anno": 2019,
+    "valore": 111,
+    "ic_n_basso": 91.3,
+    "ic_n_alto": 133.7,
+    "tasso": 0.362,
+    "ic_basso": 0.298,
+    "ic_alto": 0.436
+   },
+   {
+    "anno": 2020,
+    "valore": 116,
+    "ic_n_basso": 95.9,
+    "ic_n_alto": 139.1,
+    "tasso": 0.379,
+    "ic_basso": 0.313,
+    "ic_alto": 0.455
+   },
+   {
+    "anno": 2021,
+    "valore": 119,
+    "ic_n_basso": 98.6,
+    "ic_n_alto": 142.4,
+    "tasso": 0.392,
+    "ic_basso": 0.325,
+    "ic_alto": 0.469
+   },
+   {
+    "anno": 2022,
+    "valore": 126,
+    "ic_n_basso": 105.0,
+    "ic_n_alto": 150.0,
+    "tasso": 0.417,
+    "ic_basso": 0.347,
+    "ic_alto": 0.497
+   },
+   {
+    "anno": 2023,
+    "valore": 117,
+    "ic_n_basso": 96.8,
+    "ic_n_alto": 140.2,
+    "tasso": 0.388,
+    "ic_basso": 0.321,
+    "ic_alto": 0.465
+   },
+   {
+    "anno": 2024,
+    "valore": 116,
+    "ic_n_basso": 95.9,
+    "ic_n_alto": 139.1,
+    "tasso": 0.385,
+    "ic_basso": 0.318,
+    "ic_alto": 0.462
+   }
+  ],
+  "istat:femminicidi_stima_onu": [
+   {
+    "anno": 2019,
+    "valore": 101,
+    "ic_n_basso": 82.3,
+    "ic_n_alto": 122.7,
+    "tasso": 0.329,
+    "ic_basso": 0.268,
+    "ic_alto": 0.4
+   },
+   {
+    "anno": 2020,
+    "valore": 106,
+    "ic_n_basso": 86.8,
+    "ic_n_alto": 128.2,
+    "tasso": 0.347,
+    "ic_basso": 0.284,
+    "ic_alto": 0.419
+   },
+   {
+    "anno": 2021,
+    "valore": 104,
+    "ic_n_basso": 85.0,
+    "ic_n_alto": 126.0,
+    "tasso": 0.342,
+    "ic_basso": 0.28,
+    "ic_alto": 0.415
+   },
+   {
+    "anno": 2022,
+    "valore": 105,
+    "ic_n_basso": 85.9,
+    "ic_n_alto": 127.1,
+    "tasso": 0.348,
+    "ic_basso": 0.284,
+    "ic_alto": 0.421
+   },
+   {
+    "anno": 2023,
+    "valore": 96,
+    "ic_n_basso": 77.8,
+    "ic_n_alto": 117.2,
+    "tasso": 0.318,
+    "ic_basso": 0.258,
+    "ic_alto": 0.388
+   },
+   {
+    "anno": 2024,
+    "valore": 106,
+    "ic_n_basso": 86.8,
+    "ic_n_alto": 128.2,
+    "tasso": 0.352,
+    "ic_basso": 0.288,
+    "ic_alto": 0.426
+   }
+  ],
+  "istat:uccise_da_partner_ex": [
+   {
+    "anno": 2019,
+    "valore": 68,
+    "ic_n_basso": 52.8,
+    "ic_n_alto": 86.2,
+    "tasso": 0.222,
+    "ic_basso": 0.172,
+    "ic_alto": 0.281
+   },
+   {
+    "anno": 2020,
+    "valore": 67,
+    "ic_n_basso": 51.9,
+    "ic_n_alto": 85.1,
+    "tasso": 0.219,
+    "ic_basso": 0.17,
+    "ic_alto": 0.278
+   },
+   {
+    "anno": 2021,
+    "valore": 70,
+    "ic_n_basso": 54.6,
+    "ic_n_alto": 88.4,
+    "tasso": 0.23,
+    "ic_basso": 0.18,
+    "ic_alto": 0.291
+   },
+   {
+    "anno": 2022,
+    "valore": 61,
+    "ic_n_basso": 46.7,
+    "ic_n_alto": 78.4,
+    "tasso": 0.202,
+    "ic_basso": 0.154,
+    "ic_alto": 0.259
+   },
+   {
+    "anno": 2023,
+    "valore": 63,
+    "ic_n_basso": 48.4,
+    "ic_n_alto": 80.6,
+    "tasso": 0.209,
+    "ic_basso": 0.16,
+    "ic_alto": 0.267
+   },
+   {
+    "anno": 2024,
+    "valore": 62,
+    "ic_n_basso": 47.5,
+    "ic_n_alto": 79.5,
+    "tasso": 0.206,
+    "ic_basso": 0.158,
+    "ic_alto": 0.264
+   }
+  ],
+  "nudm:femminicidi_osservatorio": [
+   {
+    "anno": 2020,
+    "valore": 118,
+    "ic_n_basso": 97.7,
+    "ic_n_alto": 141.3,
+    "tasso": 0.386,
+    "ic_basso": 0.319,
+    "ic_alto": 0.462
+   },
+   {
+    "anno": 2021,
+    "valore": 115,
+    "ic_n_basso": 94.9,
+    "ic_n_alto": 138.0,
+    "tasso": 0.379,
+    "ic_basso": 0.313,
+    "ic_alto": 0.455
+   },
+   {
+    "anno": 2022,
+    "valore": 107,
+    "ic_n_basso": 87.7,
+    "ic_n_alto": 129.3,
+    "tasso": 0.354,
+    "ic_basso": 0.29,
+    "ic_alto": 0.428
+   },
+   {
+    "anno": 2023,
+    "valore": 107,
+    "ic_n_basso": 87.7,
+    "ic_n_alto": 129.3,
+    "tasso": 0.355,
+    "ic_basso": 0.291,
+    "ic_alto": 0.428
+   },
+   {
+    "anno": 2024,
+    "valore": 100,
+    "ic_n_basso": 81.4,
+    "ic_n_alto": 121.6,
+    "tasso": 0.332,
+    "ic_basso": 0.27,
+    "ic_alto": 0.404
+   },
+   {
+    "anno": 2025,
+    "valore": 88,
+    "ic_n_basso": 70.6,
+    "ic_n_alto": 108.4,
+    "tasso": 0.293,
+    "ic_basso": 0.235,
+    "ic_alto": 0.361
+   }
+  ],
+  "istat:uccise_da_altro_parente": [
+   {
+    "anno": 2021,
+    "valore": 30,
+    "ic_n_basso": 20.2,
+    "ic_n_alto": 42.8,
+    "tasso": 0.099,
+    "ic_basso": 0.067,
+    "ic_alto": 0.141
+   },
+   {
+    "anno": 2022,
+    "valore": 43,
+    "ic_n_basso": 31.1,
+    "ic_n_alto": 57.9,
+    "tasso": 0.142,
+    "ic_basso": 0.103,
+    "ic_alto": 0.192
+   },
+   {
+    "anno": 2023,
+    "valore": 31,
+    "ic_n_basso": 21.1,
+    "ic_n_alto": 44.0,
+    "tasso": 0.103,
+    "ic_basso": 0.07,
+    "ic_alto": 0.146
+   },
+   {
+    "anno": 2024,
+    "valore": 37,
+    "ic_n_basso": 26.1,
+    "ic_n_alto": 51.0,
+    "tasso": 0.123,
+    "ic_basso": 0.086,
+    "ic_alto": 0.169
+   }
+  ],
+  "nudm:casi_totali_osservatorio": [
+   {
+    "anno": 2023,
+    "valore": 123,
+    "ic_n_basso": 102.2,
+    "ic_n_alto": 146.8,
+    "tasso": 0.408,
+    "ic_basso": 0.339,
+    "ic_alto": 0.486
+   },
+   {
+    "anno": 2024,
+    "valore": 117,
+    "ic_n_basso": 96.8,
+    "ic_n_alto": 140.2,
+    "tasso": 0.388,
+    "ic_basso": 0.321,
+    "ic_alto": 0.465
+   },
+   {
+    "anno": 2025,
+    "valore": 103,
+    "ic_n_basso": 84.1,
+    "ic_n_alto": 124.9,
+    "tasso": 0.343,
+    "ic_basso": 0.28,
+    "ic_alto": 0.415
+   }
+  ],
+  "viminale:donne_uccise": [
+   {
+    "anno": 2023,
+    "valore": 119,
+    "ic_n_basso": 98.6,
+    "ic_n_alto": 142.4,
+    "tasso": 0.394,
+    "ic_basso": 0.327,
+    "ic_alto": 0.472
+   },
+   {
+    "anno": 2024,
+    "valore": 119,
+    "ic_n_basso": 98.6,
+    "ic_n_alto": 142.4,
+    "tasso": 0.395,
+    "ic_basso": 0.327,
+    "ic_alto": 0.473
+   },
+   {
+    "anno": 2025,
+    "valore": 99,
+    "ic_n_basso": 80.5,
+    "ic_n_alto": 120.5,
+    "tasso": 0.329,
+    "ic_basso": 0.268,
+    "ic_alto": 0.401
+   }
+  ],
+  "viminale:uccise_ambito_familiare_affettivo": [
+   {
+    "anno": 2023,
+    "valore": 96,
+    "ic_n_basso": 77.8,
+    "ic_n_alto": 117.2,
+    "tasso": 0.318,
+    "ic_basso": 0.258,
+    "ic_alto": 0.388
+   },
+   {
+    "anno": 2024,
+    "valore": 101,
+    "ic_n_basso": 82.3,
+    "ic_n_alto": 122.7,
+    "tasso": 0.335,
+    "ic_basso": 0.273,
+    "ic_alto": 0.407
+   },
+   {
+    "anno": 2025,
+    "valore": 85,
+    "ic_n_basso": 67.9,
+    "ic_n_alto": 105.1,
+    "tasso": 0.283,
+    "ic_basso": 0.226,
+    "ic_alto": 0.35
+   }
+  ],
+  "viminale:uccise_da_partner_ex": [
+   {
+    "anno": 2023,
+    "valore": 64,
+    "ic_n_basso": 49.3,
+    "ic_n_alto": 81.7,
+    "tasso": 0.212,
+    "ic_basso": 0.163,
+    "ic_alto": 0.271
+   },
+   {
+    "anno": 2024,
+    "valore": 61,
+    "ic_n_basso": 46.7,
+    "ic_n_alto": 78.4,
+    "tasso": 0.202,
+    "ic_basso": 0.155,
+    "ic_alto": 0.26
+   },
+   {
+    "anno": 2025,
+    "valore": 62,
+    "ic_n_basso": 47.5,
+    "ic_n_alto": 79.5,
+    "tasso": 0.206,
+    "ic_basso": 0.158,
+    "ic_alto": 0.264
+   }
+  ],
+  "istat:autore_suicida": [
+   {
+    "anno": 2024,
+    "valore": 36,
+    "ic_n_basso": 25.2,
+    "ic_n_alto": 49.8,
+    "tasso": 0.12,
+    "ic_basso": 0.084,
+    "ic_alto": 0.165
+   }
+  ],
+  "istat:autori_uomini_partner": [
+   {
+    "anno": 2024,
+    "valore": 61,
+    "ic_n_basso": 46.7,
+    "ic_n_alto": 78.4,
+    "tasso": 0.202,
+    "ic_basso": 0.155,
+    "ic_alto": 0.26
+   }
+  ],
+  "istat:femminicidi_altri_autori": [
+   {
+    "anno": 2024,
+    "valore": 7,
+    "ic_n_basso": 2.8,
+    "ic_n_alto": 14.4,
+    "tasso": 0.023,
+    "ic_basso": 0.009,
+    "ic_alto": 0.048
+   }
+  ],
+  "istat:uccise_da_fidanzato_figlia_sorella": [
+   {
+    "anno": 2024,
+    "valore": 2,
+    "ic_n_basso": 0.2,
+    "ic_n_alto": 7.2,
+    "tasso": 0.007,
+    "ic_basso": 0.001,
+    "ic_alto": 0.024
+   }
+  ],
+  "istat:uccise_da_figlio": [
+   {
+    "anno": 2024,
+    "valore": 19,
+    "ic_n_basso": 11.4,
+    "ic_n_alto": 29.7,
+    "tasso": 0.063,
+    "ic_basso": 0.038,
+    "ic_alto": 0.098
+   }
+  ],
+  "istat:uccise_da_genitore": [
+   {
+    "anno": 2024,
+    "valore": 7,
+    "ic_n_basso": 2.8,
+    "ic_n_alto": 14.4,
+    "tasso": 0.023,
+    "ic_basso": 0.009,
+    "ic_alto": 0.048
+   }
+  ],
+  "istat:uccise_da_nipote": [
+   {
+    "anno": 2024,
+    "valore": 3,
+    "ic_n_basso": 0.6,
+    "ic_n_alto": 8.8,
+    "tasso": 0.01,
+    "ic_basso": 0.002,
+    "ic_alto": 0.029
+   }
+  ],
+  "istat:uccise_da_parente_non_specificato": [
+   {
+    "anno": 2024,
+    "valore": 6,
+    "ic_n_basso": 2.2,
+    "ic_n_alto": 13.1,
+    "tasso": 0.02,
+    "ic_basso": 0.007,
+    "ic_alto": 0.043
+   }
+  ],
+  "nudm:tentati_femminicidi": [
+   {
+    "anno": 2024,
+    "valore": 53,
+    "ic_n_basso": 39.7,
+    "ic_n_alto": 69.3,
+    "tasso": 0.176,
+    "ic_basso": 0.132,
+    "ic_alto": 0.23
+   }
+  ],
+  "nudm:denunce_precedenti": [
+   {
+    "anno": 2025,
+    "valore": 17,
+    "ic_n_basso": 9.9,
+    "ic_n_alto": 27.2,
+    "tasso": 0.057,
+    "ic_basso": 0.033,
+    "ic_alto": 0.091
+   }
+  ]
+ },
+ "test_variazioni": {
+  "viminale_donne_uccise": {
+   "anni": [
+    2024,
+    2025
+   ],
+   "da": 119,
+   "a": 99,
+   "variazione_pct": -16.8,
+   "p_value": 0.198,
+   "significativa_5pct": false,
+   "intervallo_atteso_se_nulla_cambia": [
+    98,
+    141
+   ]
+  },
+  "istat_femminicidi": {
+   "anni": [
+    2023,
+    2024
+   ],
+   "da": 96,
+   "a": 106,
+   "variazione_pct": 10.4,
+   "p_value": 0.527,
+   "significativa_5pct": false,
+   "intervallo_atteso_se_nulla_cambia": [
+    77,
+    116
+   ]
+  },
+  "viminale_partner": {
+   "anni": [
+    2024,
+    2025
+   ],
+   "da": 61,
+   "a": 62,
+   "variazione_pct": 1.6,
+   "p_value": 1.0,
+   "significativa_5pct": false,
+   "intervallo_atteso_se_nulla_cambia": [
+    46,
+    77
+   ]
+  }
+ }
+}

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Femminicidi, contati per bene</title>
+<meta name="description" content="Quanti sono i femminicidi in Italia? Tutte le fonti a confronto, con definizioni, versioni e incertezza.">
+<link rel="artifact-thumbnail" href="og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23c1121f'/%3E%3C/svg%3E">
+<!--SOCIAL-->
+<link rel="preload" href="fonts/literata-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE  documento da leggere, tono sobrio e rispettoso: poche tinte, dettaglio fine, aria
+   IDEA   una tavola scientifica di riconciliazione: ogni numero ha accanto la sua definizione e la sua fonte
+   PICTURE una griglia di cerchi, uno per ogni donna uccisa nel 2024, raggruppati da ciascuna definizione
+   COLOUR bianco, inchiostro #10131a, carminio per il nucleo di coppia, blu di Prussia per la famiglia; notte #0f1217
+   TYPE   Literata per titoli e cifre, Source Sans 3 per testo ed etichette, entrambi ospitati con la pagina
+   LAYOUT titolo sopra, figura a tutta larghezza con cifre chiave a destra; sotto 600px tutto in colonna */
+@font-face{font-family:Literata;font-weight:400;font-display:swap;src:url(fonts/literata-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Literata;font-weight:600;font-display:swap;src:url(fonts/literata-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Literata;font-weight:700;font-display:swap;src:url(fonts/literata-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ebf0);--mute:light-dark(#545a68,#a9afbb);--rule:light-dark(#dfe2e8,#2a2f39);--soft:light-dark(#f4f5f8,#171b22);--red:light-dark(#c1121f,#ff6670);--blue:light-dark(#0b4f8a,#79b0f0);--sky:light-dark(#8fb3d6,#3f6f9e);--faint:light-dark(#c9cdd5,#3a404b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Literata,Georgia,serif}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;letter-spacing:-.02em;font-weight:700;margin:0 0 16px;text-wrap:balance;max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance;max-width:30ch}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--blue)}
+a:focus-visible,svg:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--rule)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--mute);max-width:62ch}
+.small{font-size:14px;color:var(--mute)}
+.top{border-top:0}
+.help{max-width:none;margin:0;background:var(--soft);padding:10px max(5vw,16px);font-size:15px}
+.help b{white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.upd{font-size:15px;color:var(--mute);margin:0}
+.scale{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:clamp(28px,4vw,44px);padding-top:clamp(20px,3vw,32px);border-top:1px solid var(--rule)}
+.q{font-weight:700;margin:0 0 10px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ink);border-radius:8px;overflow:hidden;margin:0 0 16px}
+.steps button{border:0;border-left:1px solid var(--ink);border-radius:0;text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 12px}
+.steps button:first-child{border-left:0}
+.steps button b{font:700 24px/1 Literata,serif}
+.steps button:focus-visible{outline-offset:-4px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button{font:600 15px/1.2 "Source Sans 3",sans-serif;min-height:44px;padding:10px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;max-width:640px}
+.d{aspect-ratio:1;border-radius:50%;background:var(--ink);border:1.5px solid var(--ink);transition:background-color .35s,border-color .35s}
+.d.p{background:var(--red);border-color:var(--red)}
+.d.f{background:var(--blue);border-color:var(--blue)}
+.d.o{background:var(--sky);border-color:var(--sky)}
+.d.off{background:var(--faint);border-color:var(--faint)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:15px}
+.key.col{flex-direction:column;margin-top:0}
+.key>span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c);border:1.5px solid var(--b,var(--c))}
+.readout{font-size:17px;margin-top:16px;min-height:6.5em;max-width:60ch;border-top:2px solid var(--ink);padding-top:10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.fig1{border-top:2px solid var(--ink);padding-top:10px}
+.fig1 .num{font-size:clamp(36px,4vw,50px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.fig1 .num small{font-size:.45em;font-weight:600;color:var(--mute)}
+.fig1 p{font-size:15px;margin:6px 0 0;color:var(--mute)}
+.red{color:var(--red)}
+.nav{display:flex;gap:22px;overflow-x:auto;padding:12px max(5vw,16px);border-top:1px solid var(--rule);font-size:15px;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.nav a[aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:5px}
+@media(min-width:760px){.nav{-webkit-mask-image:none;mask-image:none}}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:4px 0}
+.nav a:hover{text-decoration:underline}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:700;font-size:14px;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.rows{display:grid;gap:2px;margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 3.4rem;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.row .lab{font-size:15px;line-height:1.3}
+.row .lab b{display:block;font-weight:700}
+.row .lab span{color:var(--mute);font-size:14px}
+.track{position:relative;height:22px;background:linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
+.track i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);background:var(--c);transition:left .5s}
+.track .bk,.track .fg{position:absolute;inset:3px auto 3px 0;border-radius:2px}
+.track .bk{background:var(--faint)}
+.track .fg{background:var(--red)}
+.row .v{font:700 18px Literata,serif;text-align:right;font-variant-numeric:tabular-nums}
+.row.na .v{font:400 14px "Source Sans 3",sans-serif;color:var(--mute)}
+.axis{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 3.4rem;gap:12px;font-size:13px;color:var(--mute)}
+.axis div{position:relative;height:18px}
+.axis div span{position:absolute;transform:translateX(-50%)}
+.fig{position:relative;min-height:380px;margin-top:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+svg text{font:14px "Source Sans 3",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cols{display:flex;align-items:flex-end;gap:3px;height:220px;border-bottom:1px solid var(--ink);margin-top:26px}
+.cols div{flex:1;background:var(--faint);position:relative;border-radius:2px 2px 0 0}
+.cols div.hi{background:var(--mute)}
+.cols div b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:13px;font-weight:600;margin-bottom:2px}
+.cyr{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.range{position:relative;height:54px;margin:12px 8px 4px}
+.range .zone{position:absolute;top:4px;height:18px;background:color-mix(in srgb,var(--blue) 22%,transparent);border:1px solid var(--blue);border-radius:3px}
+.range .mk{position:absolute;top:0;width:3px;height:26px;margin-left:-1px;background:var(--ink)}
+.range .mk.now{background:var(--red)}
+.range .tx{position:absolute;top:30px;color:var(--mute);font-size:13px;transform:translateX(-50%);white-space:nowrap}
+.test{border-top:2px solid var(--ink);padding-top:12px}
+.test h3{font-size:21px;line-height:1.25}
+.verdict{font-size:15px;color:var(--mute);margin:0 0 4px}
+.gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:18px 28px;margin-top:14px}
+.gaps>div{border-top:1px solid var(--ink);padding-top:10px}
+.gaps p{font-size:15px;margin:0}
+details{border-top:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+pre{overflow-x:auto;font-size:13px;background:var(--soft);padding:12px;border-radius:6px;max-height:320px}
+.copy{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.breve{background:var(--soft);border-top:0}
+.breve ul{margin:0;padding-left:1.2em;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24em),1fr));gap:10px 48px}
+.breve li{font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:22px 28px;margin-top:16px}
+.cards>div{border-top:2px solid var(--ink);padding-top:10px}
+.cards dl{margin:8px 0 0;font-size:15px}
+.cards dt{font-weight:700;color:var(--mute);font-size:14px;margin-top:8px}
+.cards dd{margin:0}
+.dl{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}
+.foot{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero,.two,.scale{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps button:nth-child(3){border-left:0}.steps button:nth-child(n+3){border-top:1px solid var(--ink)}.figs{gap:14px 16px}}
+@media(max-width:600px){body{font-size:16px}.dots{gap:3px;grid-template-columns:repeat(15,minmax(0,1fr))}.row,.axis{grid-template-columns:minmax(0,1fr) 3em}.row .track,.axis>div{grid-column:1/-1;grid-row:2}.axis>span{display:none}.axis div{margin-inline:6px}table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){.d,.track i{transition:none}}
+.who{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:10px}
+.who .facts p{border-top:1px solid var(--ink);padding-top:10px}
+@media(max-width:860px){.who{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<p class="help">Se subisci violenza, o la subisce una persona che conosci, chiama il <b>1522</b>. È gratuito, risponde giorno e notte e parla anche altre lingue.</p>
+<header class="band top"><div class="wrap">
+<div class="hero">
+<div>
+<h1>Nel <span data-y="IST-2024-DU"></span> in Italia sono state uccise <span data-v="IST-2024-DU"></span> donne. Quante sono femminicidi? Dipende da chi le conta.</h1>
+<p class="lede">Ogni numero di questa pagina è una donna uccisa. Contarle bene è il primo passo per proteggere le altre. Cinque enti le contano, ognuno con una regola diversa: per questo i numeri non coincidono, anche se nessuno è sbagliato.</p>
+<p class="upd">Dati aggiornati al <span id="upd"></span>.</p>
+</div>
+<div class="figs">
+<div class="fig1"><div class="num" data-v="IST-2024-DU"></div><p>donne uccise nel <span data-y="IST-2024-DU"></span> secondo l'Istat (<span data-v="VIM-2024-DU"></span> per il Ministero dell'Interno).</p></div>
+<div class="fig1"><div class="num red" data-v="IST-2024-FEM"></div><p>femminicidi nel <span data-y="IST-2024-FEM"></span> secondo l'Istat, che segue le regole dell'ONU.</p></div>
+<div class="fig1"><div class="num" data-v="IST-2024-PAR"></div><p>uccise dal partner o dall'ex nel <span data-y="IST-2024-PAR"></span>: dal 2019 sempre tra <span data-d="partner_min"></span> e <span data-d="partner_max"></span> all'anno.</p></div>
+<div class="fig1"><div class="num"><span data-v="VIM-2026Q3-LEG"></span> <small>su <span data-v="VIM-2026Q3-DU"></span></small></div><p>uccise tra gennaio e settembre 2026 per cui si indaga per il nuovo reato di femminicidio.</p></div>
+</div>
+</div>
+<div class="scale">
+<div>
+<p class="q" id="stepsLabel">Ogni regola conta un gruppo diverso di donne. Scegli una regola:</p>
+<div class="steps" role="group" aria-labelledby="stepsLabel">
+<button type="button" id="lv0" data-lv="0" aria-pressed="true">Tutte le donne uccise <b data-v="IST-2024-DU"></b></button>
+<button type="button" id="lv1" data-lv="1" aria-pressed="false">Femminicidi secondo l'Istat <b data-v="IST-2024-FEM"></b></button>
+<button type="button" id="lv2" data-lv="2" aria-pressed="false">Uccise in famiglia o in coppia <b data-d="istat_famiglia_coppia"></b></button>
+<button type="button" id="lv3" data-lv="3" aria-pressed="false">Uccise dal partner o dall'ex <b data-v="IST-2024-PAR"></b></button>
+</div>
+<div class="dots" id="dots" role="img"></div>
+</div>
+<div>
+<div class="key col">
+<span style="--c:var(--red)">uccisa dal partner o dall'ex (<span data-v="IST-2024-PAR"></span>)</span>
+<span style="--c:var(--blue)">uccisa da un altro familiare (<span data-v="IST-2024-PAR2"></span>)</span>
+<span style="--c:var(--sky)">uccisa da un'altra persona, con particolare violenza sul corpo (<span data-v="IST-2024-ALT"></span>)</span>
+<span style="--c:var(--ink)">uccisa da un'altra persona, senza elementi di femminicidio (<span data-d="istat_non_classificati"></span>)</span>
+<span style="--c:var(--faint)">non contata dalla regola scelta: è stata uccisa anche lei</span>
+</div>
+<p class="readout" id="readout" aria-live="polite"></p>
+<p class="small">Ogni cerchio è una donna uccisa nel <span data-y="IST-2024-DU"></span>. Fonte: Istat, <a data-href="IST-2024-FEM">Le vittime di omicidio, anno 2024</a>, pubblicato il 25 novembre 2025, pagina 8.</p>
+</div>
+</div>
+</div></header>
+
+<section class="band breve" id="breve"><div class="wrap">
+<h2>In breve</h2>
+<ul id="breveList"></ul>
+</div></section>
+
+<nav class="nav" aria-label="Sezioni della pagina">
+<a href="#chi">Chi erano</a><a href="#fonti">Chi conta</a><a href="#confronto">Confronto tra fonti</a><a href="#tempo">Negli anni</a><a href="#reato">Il nuovo reato</a><a href="#metodo">Metodo e dati</a>
+</nav>
+
+<section class="band" id="chi"><div class="wrap">
+<h2>Chi erano le donne uccise nel <span data-y="IST-2024-DU"></span>, e chi le ha uccise</h2>
+<p>Questa pagina non riporta nomi né storie personali. I dati dell'Istat permettono però di dire qualcosa su queste donne e sulle persone che le hanno uccise. Quasi sempre era qualcuno che conoscevano bene.</p>
+<div class="who">
+<div><div class="rows" id="authors"></div><p class="small">Fonte: Istat, <a data-href="IST-2024-FIG">Le vittime di omicidio, anno 2024</a>, pagine 7 e 9.</p></div>
+<div class="facts">
+<p>Le più colpite sono le donne anziane. Tra i 75 e gli 84 anni il rischio di essere uccisa è di <span data-v="IST-2024-T7584"></span> ogni 100mila donne, <span data-d="rischio_anziane_volte"></span> volte la media di tutte le età (<span data-v="IST-2024-TDU"></span>).</p>
+<p><span data-v="IST-2024-SUI"></span> donne sono state uccise da una persona che poi si è tolta la vita.</p>
+<p>Dietro questi numeri ci sono anche figli rimasti senza madre e donne sopravvissute a un tentato omicidio. Nessuna fonte ufficiale li conta: ne parliamo in <a href="#mancano">Cosa non sappiamo</a>.</p>
+<p>Chi vuole conoscere le loro storie le trova nell'<a href="https://osservatorionazionale.nonunadimeno.net/">elenco dell'osservatorio di Non Una di Meno</a>, che riporta i nomi, e nel podcast <a href="https://ricordailmionomepodcast.substack.com/">Ricorda il mio nome</a> di Anna Bardazzi, che le racconta perché siano ricordate come persone.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="fonti"><div class="wrap">
+<h2>Chi conta i femminicidi, e come</h2>
+<p>Due fonti sono pubbliche: l'Istat e il Ministero dell'Interno. Usano gli stessi dati, quelli raccolti dalle forze di polizia, e per questo arrivano quasi allo stesso totale. Le altre tre sono associazioni e istituti indipendenti: contano le donne uccise leggendo le notizie sui giornali.</p>
+<div class="cards" id="sources"></div>
+</div></section>
+
+<section class="band" id="confronto"><div class="wrap">
+<h2 id="cmpTitle" aria-live="polite">Stesso anno, numeri diversi</h2>
+<p>Ogni riga è un numero pubblicato per lo stesso anno, con il mese in cui è uscito. Le differenze nascono quasi sempre da regole diverse su cosa contare, non da errori.</p>
+<div class="ctrl" role="group" aria-label="Scegli l'anno"><button type="button" id="y2023" data-yr="2023" aria-pressed="false">2023</button><button type="button" id="y2024" data-yr="2024" aria-pressed="true">2024</button><button type="button" id="y2025" data-yr="2025" aria-pressed="false">2025</button></div>
+<div class="key" style="margin:0 0 10px"><span style="--c:var(--ink)">tutte le donne uccise</span><span style="--c:var(--red)">femminicidi, secondo la regola di ogni fonte</span><span style="--c:var(--blue)">uccise in famiglia, in coppia o dal partner</span></div>
+<div class="axis" data-notest aria-hidden="true"><span></span><div id="cmpAxis"></div><span></span></div>
+<div class="rows" id="cmp"></div>
+<div class="small" id="cmpNote"></div>
+</div></section>
+
+<section class="band" id="tempo"><div class="wrap">
+<h2>Dal <span data-a="primo_anno_istat"></span> i numeri cambiano poco, e quei cambiamenti possono essere dovuti al caso</h2>
+<p>Ogni anno il numero sale o scende un po'. Anche se la situazione reale resta la stessa, il numero di donne uccise in un anno può cambiare di circa <span data-d="semiampiezza_caso_femminicidi"></span> in più o in meno senza un motivo preciso. Le barrette verticali mostrano questo margine per ogni anno.</p>
+<div class="ctrl" role="group" aria-label="Scegli come contare"><button type="button" id="mN" data-m="n" aria-pressed="true">Numero di donne</button><button type="button" id="mR" data-m="r" aria-pressed="false">Ogni 100mila donne residenti</button></div>
+<div class="fig" data-notest><svg id="tsSvg" tabindex="0" role="img" aria-label="Andamento negli anni. Usa le frecce sinistra e destra per leggere i numeri di ogni anno."></svg></div>
+<p class="small" id="tsRead" aria-live="polite">Tocca il grafico, oppure usa le frecce della tastiera, per leggere i numeri di ogni anno.</p>
+<div class="key"><span style="--c:var(--ink)">donne uccise</span><span style="--c:var(--red)">femminicidi secondo l'Istat</span><span style="--c:var(--blue)">uccise dal partner o dall'ex</span></div>
+<p class="small">Linee piene: dati definitivi dell'Istat. Cerchi vuoti: dati provvisori del Ministero dell'Interno per l'ultimo anno, perché al 28 novembre 2026 l'Istat non ha ancora pubblicato i suoi. Per il 2019 e il 2020 il numero di donne uccise dal partner o dall'ex l'abbiamo calcolato noi dalle percentuali pubblicate dall'Istat.</p>
+<details><summary>Mostra i numeri in una tabella</summary><div class="scroll"><table id="tTs"><thead><tr><th>Anno</th><th class="n">Donne uccise</th><th class="n">Margine del caso</th><th class="n">Femminicidi (Istat)</th><th class="n">Margine del caso</th><th class="n">Dal partner o dall'ex</th><th class="n">Margine del caso</th></tr></thead><tbody></tbody></table></div></details>
+<div class="two" style="margin-top:28px">
+<div><h3>La serie più lunga viene dai giornali</h3><p>Dal <span id="cddFrom"></span> la Casa delle donne di Bologna conta i femminicidi leggendo i giornali. Usa regole diverse da quelle dell'Istat, quindi i suoi numeri non vanno confrontati direttamente con quelli ufficiali. Però è l'unica serie che copre quasi vent'anni: va da un minimo di <span data-d="cdd_min"></span> a un massimo di <span data-d="cdd_max"></span> casi all'anno, e dopo il 2010 non mostra né una crescita né un calo chiari.</p><p class="small">Fonte: <a data-href="CDD-2023-FEM">I femminicidi in Italia, dati 2023</a>, pubblicato a novembre 2024.</p></div>
+<div><div class="cols" id="cdd" role="img" aria-label="Femminicidi contati dalla Casa delle donne, anno per anno"></div><div class="cyr" id="cddYrs" data-notest></div>
+<details><summary>Mostra i numeri in una tabella</summary><div class="scroll"><table id="tCdd"><thead><tr><th>Anno</th><th class="n">Femminicidi</th></tr></thead><tbody></tbody></table></div></details></div>
+</div>
+</div></section>
+
+<section class="band" id="rumore"><div class="wrap">
+<h2>Un calo annunciato non sempre è un calo reale</h2>
+<p>Quando le donne uccise sono circa un centinaio all'anno, il loro numero può salire o scendere parecchio anche se nella realtà non è cambiato nulla. Prima di dire «i femminicidi sono in calo» o «in aumento», bisogna chiedersi: questa differenza poteva capitare anche per caso? Ecco tre esempi recenti.</p>
+<div class="gaps" id="tests"></div>
+<p class="small">Per chi conosce la statistica: test esatto sul rapporto tra due conteggi di Poisson (binomiale condizionata), soglia del 5%. Dettagli in <a href="#metodo">Come abbiamo lavorato</a>.</p>
+</div></section>
+
+<section class="band" id="revisioni"><div class="wrap">
+<div class="two">
+<div><h2>Lo stesso anno può cambiare numero anche dopo</h2><p>I numeri del Ministero dell'Interno sono provvisori: vengono raccolti mentre le indagini sono ancora in corso. Un caso può essere aggiunto in ritardo, oppure cambiare categoria quando le indagini chiariscono cosa è successo. Anche l'Istat e le associazioni correggono i loro numeri. Per questo, quando si cita un numero, bisogna dire anche quando è stato pubblicato.</p><p id="revEx"></p></div>
+<div class="scroll"><table id="tRev"><thead><tr><th>Chi e che cosa</th><th class="n">Anno</th><th>Numeri pubblicati, dal più vecchio al più recente</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="reato"><div class="wrap">
+<h2>Con il nuovo reato, solo <span data-d="quota_legale_q3_2026_pct"></span> omicidi di donne su 100 vengono trattati come femminicidio</h2>
+<p>Dal 17 dicembre 2025 il femminicidio è un reato a sé, previsto dall'articolo 577-bis del codice penale. Dal 2026 il Ministero dell'Interno conta a parte le donne uccise per cui la magistratura indaga per questo reato. È una regola molto più stretta di quella dell'Istat, e dipende da come i magistrati inquadrano ogni caso. Per esempio, tra gennaio e settembre 2026 le donne uccise dal partner o dall'ex sono state <span data-v="VIM-2026Q3-PAR"></span>, ma solo <span data-v="VIM-2026Q3-LEG"></span> sono state trattate come femminicidio. Per le altre <span data-d="q3_2026_partner_non_femminicidio"></span> si indaga per omicidio volontario.</p>
+<div class="rows" id="legal"></div>
+<p class="small">Barra grigia: tutte le donne uccise nel periodo. Barra rossa: le donne uccise per cui si indaga per femminicidio. Tutti i numeri vengono dai documenti originali del Ministero dell'Interno, elencati qui sotto. Per confronto, Non Una di Meno, con la sua definizione, conta <span data-v="NUDM-2026-FEM"></span> femminicidi nel 2026 fino al 25 novembre.</p>
+<ul class="small" id="legalSrc"></ul>
+</div></section>
+
+<section class="band" id="mancano"><div class="wrap">
+<h2>Cosa i dati ufficiali ancora non dicono</h2>
+<p>In Italia i numeri ci sono. Mancano i dettagli, e mancano in una forma che chiunque possa consultare. Dal 2022 una legge (la 53/2022) obbliga a raccogliere molte di queste informazioni, ma non vengono pubblicate in modo aperto. In Spagna, invece, il Ministero dell'Uguaglianza pubblica molti di questi dettagli da anni, alcuni dal 2003, come racconta <a href="https://www.tispiegoildato.it/p/perche-litalia-non-riesce-a-pubblicare">Ti spiego il dato</a>.</p>
+<div class="gaps">
+<div><h3>Denunce fatte prima</h3><p>Quante donne uccise avevano già denunciato l'uomo, e cosa è successo dopo la denuncia. Oggi lo ricostruisce solo Non Una di Meno, leggendo i giornali: <span data-v="NUDM-2025-DEN"></span> casi nel <span data-y="NUDM-2025-DEN"></span>.</p></div>
+<div><h3>Misure di protezione</h3><p>Se la donna era protetta da un provvedimento, come il divieto per l'uomo di avvicinarsi o il braccialetto elettronico, e se l'uomo non l'ha rispettato.</p></div>
+<div><h3>Figli rimasti orfani</h3><p>Quanti figli minorenni perdono la madre ogni anno. Non esiste un conteggio ufficiale.</p></div>
+<div><h3>Tentati femminicidi</h3><p>Le donne sopravvissute a un tentato omicidio non compaiono nei dati sugli omicidi. Non Una di Meno, dai giornali, ne ha contati almeno <span data-v="NUDM-2024-TEN"></span> nel <span data-y="NUDM-2024-TEN"></span>.</p></div>
+<div><h3>Il motivo dell'omicidio</h3><p>L'Istat deduce che un omicidio è un femminicidio dal rapporto tra vittima e autore, ma non verifica il motivo caso per caso. Per questo chiama i suoi numeri femminicidi «presunti».</p></div>
+<div><h3>Dati aperti, caso per caso</h3><p>Un file con una riga per ogni caso, senza nomi, scaricabile e aggiornato. Permetterebbe a chiunque di controllare i numeri.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="glossario"><div class="wrap">
+<h2>Che cosa conta ogni numero</h2>
+<div class="scroll"><table class="stack" id="tDef"><thead><tr><th>Numero</th><th>Che cosa conta</th><th>Comprende</th><th>Non comprende</th><th>Attenzione</th></tr></thead><tbody></tbody></table></div>
+<details><summary>Altre parole utili</summary>
+<p><b>Omicidio volontario</b>: quando una persona viene uccisa intenzionalmente. Non comprende i tentati omicidi. Tutti i dati della polizia partono da qui.</p>
+<p><b>Dato provvisorio</b>: un numero raccolto mentre le indagini sono ancora aperte, che può cambiare. <b>Dato definitivo</b>: il numero controllato e pubblicato dall'Istat circa un anno dopo.</p>
+<p><b>Margine del caso</b>: quando i numeri sono piccoli, possono salire o scendere da un anno all'altro anche senza un cambiamento reale. Il margine dice di quanto. Gli esperti lo chiamano intervallo di confidenza al 95%.</p>
+<p><b>Ogni 100mila donne</b>: il numero di vittime diviso per le donne che vivono in Italia, moltiplicato per 100mila. Serve a confrontare anni in cui la popolazione è diversa.</p>
+<p><b>Magistratura</b>: i giudici e i pubblici ministeri. Sono loro a condurre le indagini e a decidere di quale reato accusare una persona.</p>
+</details>
+</div></section>
+
+<section class="band" id="metodo"><div class="wrap">
+<h2>Come abbiamo lavorato</h2>
+<div class="two">
+<div>
+<p>Ogni numero di questa pagina viene da un documento pubblico. Nei file di dati, accanto a ogni numero, ci sono il link al documento e la data in cui è uscito. I numeri non sono scritti a mano nel testo: la pagina li legge direttamente dai file, così testo e dati non possono contraddirsi. Quando abbiamo preso un numero da un articolo di giornale invece che dal documento originale, lo segnaliamo. Non abbiamo stimato nessun numero, tranne due: le donne uccise dal partner o dall'ex nel 2019 e nel 2020, che abbiamo calcolato dalle percentuali pubblicate dall'Istat.</p>
+<p><b>Il conto ogni 100mila donne.</b> Usiamo le donne che vivono in Italia al 1° gennaio di ogni anno. L'Istat usa la media dell'anno, quindi i risultati possono differire di poco: per il <span data-y="IST-2024-TDU"></span> otteniamo <span data-d="tasso_donne_nostro"></span> donne uccise ogni 100mila, l'Istat pubblica <span data-v="IST-2024-TDU"></span>; per le donne uccise dal partner o dall'ex otteniamo <span data-d="tasso_partner_nostro"></span>, l'Istat <span data-v="IST-2024-TPA"></span>.</p>
+<p><b>Il margine del caso.</b> Per ogni anno calcoliamo entro quali valori il numero può muoversi solo per caso. Consideriamo reale un cambiamento tra due anni solo quando una differenza così grande capiterebbe per caso meno di 5 volte su 100. Guardando tutti gli anni dal 2019, i numeri dell'Istat non cambiano più di quanto il caso possa spiegare.</p>
+<details><summary>Dettagli per chi conosce la statistica</summary><p>Intervalli esatti di Poisson (metodo di Garwood). Variazioni tra due anni: test binomiale condizionato sul rapporto tra due conteggi di Poisson, con la popolazione trattata come costante (varia al massimo dello <span data-d="pop_var_max_pct"></span>% all'anno). Dispersione della serie Istat dal 2019: test del chi quadro, nessuna sovradispersione per i tre indicatori. Codice e calcoli sono nel progetto e si possono rifare.</p></details>
+<p><b>Limiti.</b> La popolazione del 2019 e del 2020 è quella precedente alla revisione del censimento, quindi è leggermente più alta del vero. I numeri del Ministero dell'Interno e di Non Una di Meno possono ancora cambiare: li abbiamo letti il 28 novembre 2026. Eures non entra nei confronti, perché il suo rapporto completo è a pagamento e copre solo una parte dell'anno.</p>
+<p><b>Rispetto per le vittime.</b> La pagina non riporta nomi né dettagli dei singoli casi, e segue il Manifesto di Venezia, le regole dei giornalisti su come raccontare la violenza contro le donne.</p>
+<p><b>Licenze.</b> Puoi riutilizzare i dati raccolti qui citando la fonte (licenza CC BY 4.0) e il codice liberamente (licenza MIT). I dati dell'Istat si possono riutilizzare citando l'Istat. Per i numeri di Non Una di Meno e della Casa delle donne valgono le loro regole.</p>
+<h3>Correzioni e aggiornamenti</h3>
+<p class="small">Per segnalare un errore: andrea.peruca@gmail.com.</p>
+<ul class="small"><li>29 novembre 2026, versione 7: tutti i dati del Ministero dell'Interno ora vengono dai documenti originali. Aggiornati i numeri 2023-2025 alla versione di ottobre 2026 (per esempio le donne uccise nel 2025 passano da 97 a 99). Tolto un dato sul primo trimestre 2026 che compariva solo in un articolo di giornale e non nel rapporto ufficiale; al suo posto l'esempio usa il rapporto di ottobre.</li>
+<li>29 novembre 2026, versione 6: verificato sul documento originale il dato del primo semestre 2026 (Dossier Viminale 2026, pagina 5).</li><li>28 novembre 2026, versione 5: primo schermo più semplice, riassunto «In breve», fonti presentate in schede, legenda nel confronto, menu più corto, file scaricabili e anteprima per i social.</li><li>28 novembre 2026, versione 4: aggiunta la sezione su chi erano le donne uccise e chi le ha uccise; i cerchi delle donne non contate da una regola restano visibili; linguaggio rivisto per parlare di donne e non di «casi».</li><li>28 novembre 2026, versione 3: testi riscritti in modo più semplice.</li><li>28 novembre 2026, versione 2: aggiunti i link ai rapporti originali del Ministero dell'Interno; ora tutti i numeri vengono letti dai file di dati; aggiunte le tabelle e la lettura dei grafici con la tastiera.</li><li>28 novembre 2026, versione 1: prima pubblicazione.</li></ul>
+</div>
+<div>
+<h3>Scarica i dati</h3>
+<!--DOWNLOADS-->
+<p class="small">Puoi anche copiare un file e incollarlo in un foglio di calcolo come Excel. I file sono protetti: nessuna cella può avviare comandi nel foglio di calcolo.</p>
+<div class="copy"><button type="button" id="cpObs" data-copy="obs">Copia tutti i numeri</button><button type="button" id="cpVer" data-copy="ver">Copia le versioni</button><button type="button" id="cpDef" data-copy="def">Copia le definizioni</button><button type="button" id="cpPop" data-copy="pop">Copia la popolazione</button></div>
+<p class="small" id="copyMsg" aria-live="polite"></p>
+<details><summary>Elenco di tutte le fonti</summary><div class="scroll"><table id="tDocs"><thead><tr><th>Documento</th><th>Pubblicato</th></tr></thead><tbody></tbody></table></div></details>
+<details><summary>Anteprima del file dei numeri</summary><pre id="csvPrev" data-notest></pre></details>
+</div>
+</div>
+<p class="foot"><b>Vuoi contribuire, segnalare un errore o darmi un suggerimento?</b> Scrivimi a <a href="mailto:andrea.peruca@gmail.com">andrea.peruca@gmail.com</a>. Andrea Peruca, progetto indipendente di data activism. Se subisci violenza, o la subisce una persona che conosci: 1522, gratuito, giorno e notte.</p>
+</div></section>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById("data").textContent);
+const S = D.calc.serie, DER = D.calc.derivati, T = D.calc.test_variazioni;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(String(u)) ? String(u) : "#";
+const link = (u, t) => `<a href="${esc(safeUrl(u))}">${esc(t)}</a>`;
+const fmt = (x, d) => { const n = Number(x), dec = /\.(\d+)$/.exec(String(x)); const dd = d ?? (dec ? dec[1].length : 0); return n.toLocaleString("it-IT", {minimumFractionDigits:dd, maximumFractionDigits:dd}); };
+const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const dt = s => { const m = /^(\d{4})-(\d{2})/.exec(s); return m ? `${MESI[+m[2]-1]} ${m[1]}` : esc(s); };
+const BY = Object.fromEntries(D.obs.map(r => [r.id, r]));
+const V = id => { if (!BY[id]) throw new Error("Dato mancante: " + id); return Number(BY[id].valore); };
+const get = (f, ind, y) => D.obs.find(r => r.fonte===f && r.indicatore===ind && +r.anno===y && r.anno_completo==="1");
+const scale = top => { const raw = top/4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find(k => k*mag >= raw) * mag; return {max: Math.ceil(top/step) * step, step}; };
+const pct = (v, max) => (v/max*100).toFixed(2) + "%";
+const SRC = {istat:"Istat", viminale:"Ministero dell'Interno", nudm:"Non Una di Meno", casadonne:"Casa delle donne"};
+const IND = {donne_uccise:"donne uccise", femminicidi_stima_onu:"femminicidi", femminicidi_osservatorio:"femminicidi", femminicidi_stampa:"femminicidi",
+ uccise_da_partner_ex:"donne uccise dal partner o dall'ex", uccise_ambito_familiare_affettivo:"donne uccise in famiglia o in coppia", femminicidi_art577bis:"femminicidi (reato)"};
+const ind = k => IND[k] ?? String(k).replace(/_/g, " ");
+const versions = new Map();
+D.ver.forEach(r => { const k = `${r.fonte}|${r.indicatore}|${r.anno}`; if (!versions.has(k)) versions.set(k, []); versions.get(k).push(r); });
+versions.forEach(g => g.sort((a, b) => a.versione.localeCompare(b.versione)));
+/* Ogni sezione gira da sola: se una si rompe, le altre funzionano lo stesso e l'errore finisce nella console (i test lo intercettano) */
+const part = (name, fn) => { try { fn(); } catch (err) { console.error(`Sezione «${name}» non disegnata:`, err); } };
+
+/* Ogni numero nel testo viene dai dati */
+part("Ogni numero nel testo viene dai dati", () => {
+document.querySelectorAll("[data-v]").forEach(e => e.textContent = fmt(BY[e.dataset.v]?.valore ?? V(e.dataset.v)));
+document.querySelectorAll("[data-y]").forEach(e => e.textContent = BY[e.dataset.y].anno);
+document.querySelectorAll("[data-a]").forEach(e => { if (!(e.dataset.a in DER)) throw new Error("Anno calcolato mancante: " + e.dataset.a); e.textContent = DER[e.dataset.a]; });
+document.querySelectorAll("[data-d]").forEach(e => { if (!(e.dataset.d in DER)) throw new Error("Valore calcolato mancante: " + e.dataset.d); e.textContent = fmt(DER[e.dataset.d]); });
+document.querySelectorAll("[data-href]").forEach(e => e.href = safeUrl(BY[e.dataset.href].url));
+
+const last = D.obs.map(r => r.pubblicato).sort().pop().split("-");
+$("upd").textContent = `${+last[2]} ${MESI[+last[1]-1]} ${last[0]}`;
+
+});
+
+/* 1. I cerchi */
+part("I cerchi", () => {
+const nP = V("IST-2024-PAR"), nF = V("IST-2024-PAR2"), nO = V("IST-2024-ALT"), nAll = V("IST-2024-DU");
+const nNo = nAll - nP - nF - nO, dots = $("dots");
+const cls = [...Array(nP).fill("p"), ...Array(nF).fill("f"), ...Array(nO).fill("o"), ...Array(nNo).fill("")];
+dots.innerHTML = cls.map(c => `<div class="d ${c}"></div>`).join("");
+dots.setAttribute("aria-label", `${nAll} cerchi, uno per ogni donna uccisa in Italia nel ${BY["IST-2024-DU"].anno}`);
+const levels = [
+ [["p","f","o",""], `<b>${nAll} donne uccise.</b> Sono tutti gli omicidi in cui la vittima è una donna, per qualsiasi motivo. È il numero di partenza sia dell'Istat sia del Ministero dell'Interno.`],
+ [["p","f","o"], `<b>${V("IST-2024-FEM")} femminicidi secondo l'Istat.</b> L'Istat conta tutte le donne uccise dal partner, dall'ex o da un familiare, più ${nO} donne uccise da altre persone con particolare violenza sul corpo. Restano fuori ${nNo} donne: per la loro morte nessun elemento indica un femminicidio.`],
+ [["p","f"], `<b>${nP + nF} donne uccise in famiglia o in coppia.</b> Qui ci sono anche, per esempio, le madri uccise dai figli e le donne uccise da un uomo che poi si è tolto la vita. Non tutti li chiamerebbero femminicidi.`],
+ [["p"], `<b>${nP} donne uccise dal partner o dall'ex.</b> È il gruppo su cui tutte le fonti sono d'accordo. Quasi tutti gli autori (${V("IST-2024-PARM")}) sono uomini.`]];
+const setLevel = i => {
+ [...dots.children].forEach((d, k) => d.classList.toggle("off", !levels[i][0].includes(cls[k])));
+ $("readout").innerHTML = levels[i][1];
+ document.querySelectorAll("[data-lv]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.lv===i)));
+};
+document.querySelectorAll("[data-lv]").forEach(b => b.addEventListener("click", () => setLevel(+b.dataset.lv)));
+setLevel(0);
+
+});
+
+/* Chi le ha uccise */
+part("Chi le ha uccise", () => {
+const authors = [["dal partner o dall'ex","IST-2024-PAR"],["da un figlio","IST-2024-FIG"],["da un genitore","IST-2024-GEN"],["da un nipote","IST-2024-NIP"],["dal fidanzato della figlia o della sorella","IST-2024-FID"],["da un altro familiare non specificato","IST-2024-NDP"]];
+const others = DER.istat_altri_autori, authMax = scale(Math.max(...authors.map(a => V(a[1])), others) * 1.05).max;
+const bar = (lab, v, c) => `<div class="row"><div class="lab"><b>${esc(lab)}</b></div><div class="track" style="background:none"><div class="bk" style="width:${pct(v, authMax)};background:${c}"></div></div><div class="v">${fmt(v)}</div></div>`;
+$("authors").innerHTML = authors.map(([lab, id], i) => bar(lab, V(id), i ? "var(--blue)" : "var(--red)")).join("") + bar("da un'altra persona, o da chi non è stato identificato", others, "var(--mute)");
+
+});
+
+/* 2. Chi conta */
+part("Chi conta", () => {
+const sources = [
+ ["Istat, l'istituto nazionale di statistica","Quante donne uccise sono femminicidi, secondo le regole dell'ONU?","Nei dati delle forze di polizia","Una volta all'anno, a novembre, sull'anno prima","Arriva con quasi un anno di ritardo. Non verifica il motivo di ogni omicidio: lo deduce dal rapporto tra vittima e autore."],
+ ["Ministero dell'Interno (Viminale)","Quante donne sono state uccise, in che contesto e da chi? Dal 2026 anche: per quante la magistratura indaga per il reato di femminicidio?","Negli stessi dati delle forze di polizia, mentre le indagini sono in corso","Ogni tre mesi, più un riepilogo a inizio anno","I numeri sono provvisori e cambiano da un rapporto all'altro. Non spiega per iscritto quali relazioni rientrano in «famiglia o coppia»."],
+ ["Non Una di Meno, movimento femminista e transfemminista","Quante persone sono state uccise per violenza legata al genere?","Nelle notizie dei giornali nazionali e locali","Ogni mese, e corregge spesso i numeri passati","Conta solo le morti di cui parlano i giornali. Usa una definizione più ampia e lo dichiara."],
+ ["Casa delle donne per non subire violenza di Bologna, centro antiviolenza","Quanti femminicidi raccontano i giornali?","Nella rassegna stampa, controllata in un secondo momento","Una volta all'anno, sull'anno prima","È la serie più lunga, ma dipende da quanto i giornali parlano di queste morti."],
+ ["Eures, istituto di ricerca privato","Quante donne sono state uccise, e chi erano?","In un archivio proprio","A novembre, quando l'anno non è ancora finito","Il rapporto completo è a pagamento e copre solo una parte dell'anno: non si può confrontare con gli altri."]];
+const LS = ["Che cosa vuole sapere","Dove trova le informazioni","Ogni quanto pubblica","Il limite"];
+$("sources").innerHTML = sources.map(([name, ...rest]) => `<div><h3>${esc(name)}</h3><dl>${rest.map((c, i) => `<dt>${LS[i]}</dt><dd>${esc(c)}</dd>`).join("")}</dl></div>`).join("");
+
+});
+
+/* 3. Stesso anno, numeri diversi */
+part("Stesso anno, numeri diversi", () => {
+const cmpRows = [
+ ["istat","donne_uccise","donne uccise","var(--ink)"],
+ ["viminale","donne_uccise","donne uccise","var(--ink)"],
+ ["istat","femminicidi_stima_onu","femminicidi","var(--red)"],
+ ["nudm","femminicidi_osservatorio","femminicidi","var(--red)"],
+ ["casadonne","femminicidi_stampa","femminicidi letti sui giornali","var(--red)"],
+ ["viminale","uccise_ambito_familiare_affettivo","uccise in famiglia o in coppia","var(--blue)"],
+ ["istat","uccise_da_partner_ex","uccise dal partner o dall'ex","var(--blue)"],
+ ["viminale","uccise_da_partner_ex","uccise dal partner o dall'ex","var(--blue)"]];
+const cmpVals = D.obs.filter(r => r.anno_completo==="1" && cmpRows.some(c => c[0]===r.fonte && c[1]===r.indicatore)).map(r => +r.valore);
+const cmpS = scale(Math.max(...cmpVals) * 1.05);
+$("cmpAxis").innerHTML = Array.from({length: Math.round(cmpS.max/cmpS.step) + 1}, (_, i) => `<span style="left:${pct(i*cmpS.step, cmpS.max)}">${fmt(i*cmpS.step)}</span>`).join("");
+const setYear = y => {
+ let missing = false;
+ $("cmp").innerHTML = cmpRows.map(([f, ind, lab, c]) => {
+  const r = get(f, ind, y), head = `<div class="lab"><b>${esc(SRC[f])}</b><span>${esc(lab)}</span>`;
+  if (!r) { missing = true; return `<div class="row na">${head}</div><div class="track"></div><div class="v">n.d.</div></div>`; }
+  return `<div class="row"><div class="lab"><b>${esc(SRC[f])}</b><span>${esc(lab)}, dato di ${dt(r.pubblicato)}${r.url_originale ? " (da un giornale)" : ""}</span></div><div class="track"><i style="left:${pct(+r.valore, cmpS.max)};--c:${c}"></i></div><div class="v">${fmt(r.valore)}</div></div>`;
+ }).join("");
+ const notes = [...versions.values()].filter(g => +g[0].anno===y && g.length > 1).map(g => `${esc(SRC[g[0].fonte])}, ${esc(ind(g[0].indicatore))}: questo numero è stato pubblicato più volte, prima ${g.map(r => `${fmt(r.valore)} (${dt(r.versione)})`).join(", poi ")}.`);
+ if (missing) notes.unshift("n.d. vuol dire che il dato per quest'anno non è ancora uscito.");
+ $("cmpNote").innerHTML = notes.map(t => `<p>${t}</p>`).join("");
+ $("cmpTitle").textContent = `${y}: lo stesso anno, numeri diversi`;
+ document.querySelectorAll("[data-yr]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.yr===y)));
+};
+document.querySelectorAll("[data-yr]").forEach(b => b.addEventListener("click", () => setYear(+b.dataset.yr)));
+setYear(DER.ultimo_anno_istat);
+
+});
+
+/* 4. Negli anni */
+part("Negli anni", () => {
+const lines = [
+ {k:"istat:donne_uccise", v:"viminale:donne_uccise", lab:"Donne uccise", c:"var(--ink)"},
+ {k:"istat:femminicidi_stima_onu", lab:"Femminicidi (Istat)", c:"var(--red)"},
+ {k:"istat:uccise_da_partner_ex", v:"viminale:uccise_da_partner_ex", lab:"Dal partner o dall'ex", c:"var(--blue)"}];
+const lastIstat = Math.max(...S["istat:donne_uccise"].map(d => d.anno));
+const extra = L => L.v ? S[L.v].filter(d => d.anno > lastIstat) : [];
+const firstY = S["istat:donne_uccise"][0].anno, lastY = Math.max(lastIstat, ...lines.flatMap(L => extra(L).map(d => d.anno)));
+const years = Array.from({length: lastY - firstY + 1}, (_, i) => firstY + i);
+const pointOf = (L, y) => S[L.k].find(d => d.anno===y) || extra(L).find(d => d.anno===y);
+const svg = $("tsSvg");
+let mode = "n", selY = null, frame = 0;
+const val = d => mode==="n" ? [d.valore, d.ic_n_basso, d.ic_n_alto] : [d.tasso, d.ic_basso, d.ic_alto];
+const margins = W => ({l:44, r: W < 520 ? 12 : 170, t:22, b:34});
+const draw = () => {
+ frame = 0;
+ const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+ const narrow = W < 520, m = margins(W);
+ const x = y => m.l + (y - firstY)/(lastY - firstY)*(W - m.l - m.r);
+ const {max, step} = scale(Math.max(...lines.flatMap(L => S[L.k].concat(extra(L)).map(d => val(d)[2]))));
+ const yy = v => H - m.b - v/max*(H - m.t - m.b);
+ let g = "";
+ for (let t = 0; t <= max + step/2; t += step) g += `<line x1="${m.l}" x2="${W-m.r}" y1="${yy(t)}" y2="${yy(t)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${yy(t)+5}" text-anchor="end">${mode==="n" ? fmt(Math.round(t)) : fmt(t, 2)}</text>`;
+ years.forEach((y, i) => { if (!narrow || i%2===0 || y===lastY) g += `<text x="${x(y)}" y="${H-10}" text-anchor="middle">${y}</text>`; });
+ if (lastY > lastIstat) g += `<text x="${narrow ? W-2 : x(lastY)}" y="${m.t-6}" text-anchor="${narrow ? "end" : "middle"}" style="fill:var(--mute)">${narrow ? lastY + " provvisorio" : "provvisorio"}</text>`;
+ if (selY) g += `<line x1="${x(selY)}" x2="${x(selY)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="3 3"/>`;
+ lines.forEach((L, li) => {
+  const s = S[L.k], off = (li - 1)*(narrow ? 5 : 7);
+  s.forEach(d => { const [, a, b] = val(d); g += `<line x1="${x(d.anno)+off}" x2="${x(d.anno)+off}" y1="${yy(a)}" y2="${yy(b)}" stroke="${L.c}" stroke-width="2" opacity=".35"/>`; });
+  g += `<polyline points="${s.map(d => `${x(d.anno)+off},${yy(val(d)[0])}`).join(" ")}" fill="none" stroke="${L.c}" stroke-width="2.5"/>`;
+  s.forEach(d => g += `<circle cx="${x(d.anno)+off}" cy="${yy(val(d)[0])}" r="4.5" fill="${L.c}"/>`);
+  extra(L).forEach(d => g += `<circle cx="${x(d.anno)+off}" cy="${yy(val(d)[0])}" r="5" fill="var(--bg)" stroke="${L.c}" stroke-width="2.5"/>`);
+  if (!narrow) g += `<text x="${x(lastY)+16}" y="${yy(val(s[s.length-1])[0])+5}" style="fill:${L.c};font-weight:700">${L.lab}</text>`;
+ });
+ svg.innerHTML = g;
+};
+const redraw = () => { if (!frame) frame = requestAnimationFrame(draw); };
+const tsObserver = new ResizeObserver(redraw); tsObserver.observe(svg);
+const readYear = y => {
+ selY = y;
+ const parts = lines.map(L => { const d = pointOf(L, y); return d ? `${L.lab.toLowerCase()} ${mode==="n" ? fmt(d.valore) : fmt(d.tasso, 3)}${d.anno > lastIstat ? " (Ministero dell'Interno, provvisorio)" : ""}` : null; }).filter(Boolean);
+ $("tsRead").textContent = `${y}: ${parts.join("; ")}.`;
+ redraw();
+};
+svg.addEventListener("pointerdown", e => { const r = svg.getBoundingClientRect(), m = margins(r.width), f = (e.clientX - r.left - m.l)/(r.width - m.l - m.r); readYear(Math.min(lastY, Math.max(firstY, Math.round(firstY + f*(lastY - firstY))))); });
+svg.addEventListener("keydown", e => { if (e.key!=="ArrowLeft" && e.key!=="ArrowRight") return; e.preventDefault(); readYear(Math.min(lastY, Math.max(firstY, (selY ?? lastIstat) + (e.key==="ArrowRight" ? 1 : -1)))); });
+document.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => { mode = b.dataset.m; document.querySelectorAll("[data-m]").forEach(o => o.setAttribute("aria-pressed", String(o===b))); if (selY) readYear(selY); else redraw(); }));
+const ci = d => d ? `da ${fmt(d.ic_n_basso, 1)} a ${fmt(d.ic_n_alto, 1)}` : "";
+$("tTs").tBodies[0].innerHTML = years.map(y => `<tr><td>${y}${y > lastIstat ? " (provvisorio)" : ""}</td>${lines.map(L => { const d = pointOf(L, y); return `<td class="n">${d ? fmt(d.valore) : "n.d."}</td><td class="n">${ci(d)}</td>`; }).join("")}</tr>`).join("");
+
+});
+
+/* La serie della Casa delle donne */
+part("La serie della Casa delle donne", () => {
+const cdd = S["casadonne:femminicidi_stampa"], cddMax = scale(DER.cdd_max * 1.05).max;
+$("cddFrom").textContent = cdd[0].anno;
+$("cdd").innerHTML = cdd.map((d, i) => { const hi = d.valore===DER.cdd_max || d.valore===DER.cdd_min || i===cdd.length-1; return `<div class="${hi ? "hi" : ""}" style="height:${pct(d.valore, cddMax)}">${hi ? `<b>${fmt(d.valore)}</b>` : ""}</div>`; }).join("");
+$("cddYrs").innerHTML = [0, Math.floor(cdd.length/3), Math.floor(2*cdd.length/3), cdd.length-1].map(i => `<span>${cdd[i].anno}</span>`).join("");
+$("tCdd").tBodies[0].innerHTML = cdd.map(d => `<tr><td>${d.anno}</td><td class="n">${fmt(d.valore)}</td></tr>`).join("");
+
+});
+
+/* 5. Calo vero o caso? Le frasi nascono dai risultati dei calcoli */
+part("Calo vero o caso? Le frasi nascono dai risultati dei calcoli", () => {
+const tests = [["viminale_donne_uccise","Donne uccise","viminale"],["istat_femminicidi","Femminicidi","istat"],["viminale_partner","Donne uccise dal partner o dall'ex","viminale"]];
+$("tests").innerHTML = tests.map(([k, t, src]) => {
+ const r = T[k], [lo, hi] = r.intervallo_atteso_se_nulla_cambia, yrs = r.anni;
+ const a = Math.min(lo, r.a) - 10, b = Math.max(hi, r.a) + 10, p = v => ((v - a)/(b - a)*100).toFixed(1);
+ const change = `${r.a > r.da ? "L'aumento" : "Il calo"} del ${fmt(Math.abs(r.variazione_pct), 1)}%`;
+ const where = r.a <= lo || r.a >= hi ? "è proprio al bordo della" : "sta dentro la";
+ const tv = T.viminale_donne_uccise, fell = k==="viminale_partner" && String(tv.anni)===String(r.anni) && tv.a < tv.da;
+ const text = r.a===r.da ? `Il numero è rimasto identico.${fell ? " Quindi il calo delle donne uccise di quell'anno è avvenuto tutto fuori dalla coppia." : ""}`
+  : r.significativa_5pct ? `${change} è troppo grande per essere dovuto al caso.`
+  : `${change} non basta a dire che qualcosa sia cambiato: ${fmt(r.a)} ${where} fascia blu.`;
+ const head = r.a===r.da ? "nessun cambiamento" : r.significativa_5pct ? `${r.a > r.da ? "l'aumento" : "il calo"} è reale` : `${r.a > r.da ? "l'aumento" : "il calo"} può essere casuale`;
+ return `<div class="test"><h3>${esc(t)}: ${head}</h3><p class="verdict">${esc(SRC[src])}, dal ${yrs[0]} al ${yrs[1]}: da ${fmt(r.da)} a ${fmt(r.a)} (${r.variazione_pct > 0 ? "+" : ""}${fmt(r.variazione_pct, 1)}%)</p>
+ <div class="range" aria-hidden="true"><div class="zone" style="left:${p(lo)}%;width:${(p(hi) - p(lo)).toFixed(1)}%"></div><div class="mk" style="left:${p(r.da)}%"></div><div class="mk now" style="left:${p(r.a)}%"></div><span class="tx" style="left:${p(lo)}%">${fmt(lo)}</span><span class="tx" style="left:${p(hi)}%">${fmt(hi)}</span></div>
+ <p class="small">La fascia blu dice che, anche se nulla fosse cambiato, le donne uccise potevano essere tra ${fmt(lo)} e ${fmt(hi)}. La linea nera è l'anno prima, quella rossa l'anno dopo.</p>
+ <p>${text}${r.a===r.da ? "" : ` <span class="small">Una differenza almeno così grande capiterebbe per caso ${fmt(Math.round(r.p_value*100))} volte su 100.</span>`}</p></div>`;
+}).join("");
+
+});
+
+/* 6. Numeri che cambiano */
+part("Numeri che cambiano", () => {
+$("tRev").tBodies[0].innerHTML = [...versions.values()].map(g => `<tr><td>${esc(SRC[g[0].fonte])}, ${esc(ind(g[0].indicatore))}</td><td class="n">${esc(g[0].anno)}</td><td>${g.map(v => `<a href="${esc(safeUrl(v.url))}" title="${esc(v.documento)}"><b>${fmt(v.valore)}</b> <span class="small">${dt(v.versione)}</span></a>`).join(" → ")}</td></tr>`).join("");
+const ex = [...versions.values()].filter(g => g[0].fonte==="viminale" && g[0].indicatore==="donne_uccise").sort((a, b) => b.length - a.length)[0];
+if (!ex) { $("revEx").hidden = true; return; }
+const exIstat = D.ver.find(r => r.fonte==="istat" && r.indicatore===ex[0].indicatore && r.anno===ex[0].anno);
+$("revEx").textContent = `Per esempio, per il ${ex[0].anno} il Ministero dell'Interno ha contato prima ${ex.filter((r, i) => i === 0 || r.valore !== ex[i-1].valore).map(r => fmt(r.valore)).join(", poi ")} ${ind(ex[0].indicatore)}.${exIstat ? ` L'Istat ne conta ${fmt(exIstat.valore)}.` : ""}`;
+
+});
+
+/* 7. Il nuovo reato */
+part("Il nuovo reato", () => {
+const leg = [["Gennaio-marzo 2026","VIM-2026Q1-DU","VIM-2026Q1-LEG"],["Gennaio-giugno 2026","VIM-2026H1-DU","VIM-2026H1-LEG"],["Gennaio-settembre 2026","VIM-2026Q3-DU","VIM-2026Q3-LEG"]];
+const legMax = scale(Math.max(...leg.map(l => V(l[1]))) * 1.05).max;
+$("legal").innerHTML = leg.map(([p, a, b]) => `<div class="row"><div class="lab"><b>${p}</b><span>${fmt(V(a))} donne uccise</span></div><div class="track" style="background:none"><div class="bk" style="width:${pct(V(a), legMax)}"></div><div class="fg" style="width:${pct(V(b), legMax)}"></div></div><div class="v">${fmt(V(b))}</div></div>`).join("");
+const legDocs = new Map(D.obs.filter(r => r.id.startsWith("VIM-2026")).map(r => [r.url, r]));
+$("legalSrc").innerHTML = [...legDocs.values()].map(r => `<li>${link(r.url, r.documento)}${r.url_originale ? ` (${link(r.url_originale, "rapporto originale")})` : ""}</li>`).join("");
+
+});
+
+/* 8. Definizioni */
+part("Definizioni", () => {
+const shown = ["donne_uccise","uccise_ambito_familiare_affettivo","uccise_da_partner_ex","femminicidi_stima_onu","femminicidi_art577bis","femminicidi_osservatorio","femminicidi_stampa"];
+const DL = ["Numero","Che cosa conta","Comprende","Non comprende","Attenzione"];
+$("tDef").tBodies[0].innerHTML = D.def.filter(d => shown.includes(d.indicatore)).map(d => `<tr>${[d.nome, d.cosa_conta, d.cosa_include, d.cosa_esclude, d.limiti].map((c, i) => `<td data-l="${DL[i]}">${i ? esc(c.replace(/; /g, ", ")) : `<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("");
+
+});
+
+/* In breve: frasi costruite dai dati */
+part("In breve", () => {
+const tv = T.viminale_donne_uccise, tvYrs = tv.anni;
+$("breveList").innerHTML = [
+ `In Italia le donne uccise sono tra ${fmt(DER.donne_min)} e ${fmt(DER.donne_max)} all'anno dal ${DER.primo_anno_istat} (Istat). Quelle uccise dal partner o dall'ex sono tra ${fmt(DER.partner_min)} e ${fmt(DER.partner_max)}.`,
+ `Quante siano femminicidi dipende dalla regola: per il ${BY["IST-2024-DU"].anno} si va da ${fmt(V("IST-2024-PAR"))}, se si contano solo le donne uccise dal partner o dall'ex, a ${fmt(V("IST-2024-FEM"))} con la regola dell'Istat.`,
+ tv.significativa_5pct ? `Il ${tv.a < tv.da ? "calo" : "aumento"} delle donne uccise tra il ${tvYrs[0]} e il ${tvYrs[1]}, annunciato dal Ministero dell'Interno, è più grande di quanto il caso possa spiegare.` : `Il ${tv.a < tv.da ? "calo" : "aumento"} delle donne uccise tra il ${tvYrs[0]} e il ${tvYrs[1]}, annunciato dal Ministero dell'Interno, può essere dovuto al caso: con numeri così piccoli, variazioni simili capitano anche senza un cambiamento reale.`,
+ `Con il nuovo reato di femminicidio, solo ${fmt(DER.quota_legale_q3_2026_pct)} omicidi di donne su 100 vengono trattati come tali (gennaio-settembre 2026).`,
+ `Nessuna fonte ufficiale pubblica quante vittime avevano già denunciato, quanti figli restano orfani e quante donne sopravvivono a un tentato femminicidio.`
+].map(t => `<li>${t}</li>`).join("");
+
+});
+
+/* Menu: segna la sezione che si sta leggendo */
+part("Menu", () => {
+const navLinks = [...document.querySelectorAll(".nav a")];
+const navObserver = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; navLinks.forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + e.target.id)); }), {rootMargin: "-40% 0px -55% 0px"});
+navLinks.map(a => document.querySelector(a.hash)).filter(Boolean).forEach(t => navObserver.observe(t));
+
+});
+
+/* 9. Fonti e file da copiare, protetti dalle formule */
+part("Fonti e file da copiare, protetti dalle formule", () => {
+const docs = new Map();
+D.obs.concat(D.ver).forEach(r => {
+ if (!docs.has(r.url)) docs.set(r.url, [r.documento, r.pubblicato || r.versione]);
+ if (r.url_originale && !docs.has(r.url_originale)) docs.set(r.url_originale, [r.documento.replace(/ \(ripreso da .*\)$/, "") + " (rapporto originale)", r.pubblicato]);
+});
+$("tDocs").tBodies[0].innerHTML = [...docs].map(([u, [d, p]]) => `<tr><td>${link(u, d)}</td><td>${dt(p)}</td></tr>`).join("");
+const cell = v => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const toCsv = rows => [Object.keys(rows[0]).join(",")].concat(rows.map(r => Object.values(r).map(cell).join(","))).join("\n") + "\n";
+const CSV = {obs: D.obs, ver: D.ver, def: D.def, pop: D.pop};
+$("csvPrev").textContent = toCsv(D.obs);
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+ try { await navigator.clipboard.writeText(toCsv(CSV[b.dataset.copy])); $("copyMsg").textContent = "Copiato. Ora incollalo in un foglio di calcolo."; }
+ catch { $("copyMsg").textContent = "Il browser non permette di copiare: apri l'anteprima qui sotto e seleziona il testo a mano."; }
+}));
+});
+}
+</script>
+</body>
+</html>

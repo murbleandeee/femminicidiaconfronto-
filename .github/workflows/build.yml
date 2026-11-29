@@ -1,0 +1,72 @@
+name: build e test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Nessun permesso di default: ogni job chiede solo quello che gli serve
+permissions: {}
+
+concurrency:
+  group: pages-${{ github.ref }}
+  # Non interrompe una pubblicazione a metà: quella nuova aspetta che finisca
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      # Azioni fissate a un commit preciso (non a un'etichetta modificabile)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Dipendenze (versioni fissate)
+        run: |
+          python -m pip install --no-input -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Calcoli
+        run: python -I scripts/calcoli.py
+      - name: Verifica che i calcoli salvati siano aggiornati
+        run: git diff --exit-code data/calcoli.json
+      - name: Build per il sito pubblico (con Content Security Policy)
+        # I valori di GitHub passano da variabili d'ambiente, mai scritti dentro il comando
+        env:
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: python -I scripts/build.py --pubblica --url "https://${OWNER,,}.github.io/${REPO}/"
+      - name: Immagini per la condivisione
+        run: python -I scripts/immagini.py
+      - name: Test della pagina
+        run: python -I tests/test_pagina.py
+      - name: Prepara il sito (solo i file pubblici)
+        run: |
+          mkdir -p _site/fonts _site/data
+          cp index.html og.png _site/
+          cp fonts/*.woff2 _site/fonts/
+          cp data/*.csv data/calcoli.json _site/data/
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: _site
+
+  deploy:
+    # Le proposte di modifica (pull request) vengono testate ma mai pubblicate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
