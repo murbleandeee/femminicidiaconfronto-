@@ -67,7 +67,7 @@ async def main():
         ctx = await b.new_context(java_script_enabled=False)
         pg = await ctx.new_page()
         await pg.goto(url)
-        empty = await pg.evaluate("[...document.querySelectorAll('[data-v],[data-d],[data-y],[data-a]')].filter(e => !e.textContent.trim()).map(e => e.outerHTML.slice(0, 60))")
+        empty = await pg.evaluate("[...document.querySelectorAll('[data-v],[data-d],[data-y],[data-a],#upd')].filter(e => !e.textContent.trim()).map(e => e.outerHTML.slice(0, 60))")
         if empty:
             fails.append(f"senza JavaScript {len(empty)} numeri sono vuoti, per esempio {empty[0]}")
         nojs = await pg.evaluate("[...document.querySelectorAll('[data-v],[data-d],[data-y],[data-a]')].map(e => e.textContent)")

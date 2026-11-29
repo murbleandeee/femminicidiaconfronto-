@@ -110,6 +110,9 @@ DER = calc["derivati"]
 FILL = {"v": lambda k: fmt(BY[k]["valore"]), "y": lambda k: BY[k]["anno"], "d": lambda k: fmt(DER[k]), "a": lambda k: str(DER[k])}
 html = re.sub(r'(<(\w+)\b[^>]*?\bdata-([vyda])="([^"]+)"[^>]*>)(</\2>)',
               lambda m: m.group(1) + html_escape(FILL[m.group(3)](m.group(4))) + m.group(5), html)
+MESI = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
+y, mo, d = max(r["pubblicato"] for r in obs).split("-")
+html = html.replace('<span id="upd"></span>', f'<span id="upd">{int(d)} {MESI[int(mo) - 1]} {y}</span>', 1)
 html = re.sub(r'<a data-href="([^"]+)">', lambda m: f'<a data-href="{m.group(1)}" href="{html_escape(BY[m.group(1)]["url"])}">', html)
 TITLE = "Femminicidi, contati per bene"
 DESC = "Quante donne vengono uccise in Italia, e quanti di questi omicidi sono femminicidi? Tutte le fonti a confronto, con le loro regole."
