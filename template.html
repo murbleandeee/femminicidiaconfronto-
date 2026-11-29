@@ -132,7 +132,7 @@ pre{overflow-x:auto;font-size:13px;background:var(--soft);padding:12px;border-ra
 .cards dt{font-weight:700;color:var(--mute);font-size:14px;margin-top:8px}
 .cards dd{margin:0}
 .dl{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}
-.foot{font-size:14px;color:var(--mute)}
+.foot{font-size:14px;color:var(--mute);margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:1.25rem}.foot p{margin:0 0 .9rem}.foot .sos{color:var(--ink);font-size:15px;background:var(--soft);padding:12px 16px;max-width:none}
 @media(max-width:860px){.hero,.two,.scale{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps button:nth-child(3){border-left:0}.steps button:nth-child(n+3){border-top:1px solid var(--ink)}.figs{gap:14px 16px}}
 @media(max-width:600px){body{font-size:16px}.dots{gap:3px;grid-template-columns:repeat(15,minmax(0,1fr))}.row,.axis{grid-template-columns:minmax(0,1fr) 3em}.row .track,.axis>div{grid-column:1/-1;grid-row:2}.axis>span{display:none}.axis div{margin-inline:6px}table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute)}}
@@ -143,7 +143,7 @@ pre{overflow-x:auto;font-size:13px;background:var(--soft);padding:12px;border-ra
 </style>
 </head>
 <body>
-<p class="help">Se subisci violenza, o la subisce una persona che conosci, chiama il <b>1522</b>. È gratuito, risponde giorno e notte e parla anche altre lingue.</p>
+<p class="help">Se subisci violenza, o la subisce una persona che conosci, chiama il <b><a href="tel:1522">1522</a></b>. È gratuito, risponde giorno e notte e parla anche altre lingue.</p>
 <header class="band top"><div class="wrap">
 <div class="hero">
 <div>
@@ -229,7 +229,7 @@ pre{overflow-x:auto;font-size:13px;background:var(--soft);padding:12px;border-ra
 <div class="fig" data-notest><svg id="tsSvg" tabindex="0" role="img" aria-label="Andamento negli anni. Usa le frecce sinistra e destra per leggere i numeri di ogni anno."></svg></div>
 <p class="small" id="tsRead" aria-live="polite">Tocca il grafico, oppure usa le frecce della tastiera, per leggere i numeri di ogni anno.</p>
 <div class="key"><span style="--c:var(--ink)">donne uccise</span><span style="--c:var(--red)">femminicidi secondo l'Istat</span><span style="--c:var(--blue)">uccise dal partner o dall'ex</span></div>
-<p class="small">Linee piene: dati definitivi dell'Istat. Cerchi vuoti: dati provvisori del Ministero dell'Interno per l'ultimo anno, perché al 28 novembre 2026 l'Istat non ha ancora pubblicato i suoi. Per il 2019 e il 2020 il numero di donne uccise dal partner o dall'ex l'abbiamo calcolato noi dalle percentuali pubblicate dall'Istat.</p>
+<p class="small">Linee piene: dati definitivi dell'Istat. Cerchi vuoti: dati provvisori del Ministero dell'Interno per l'ultimo anno, perché al 28 novembre 2026 l'Istat non ha ancora pubblicato i suoi. Per il 2019 e il 2020 il numero di donne uccise dal partner o dall'ex l'ho calcolato io dalle percentuali pubblicate dall'Istat.</p>
 <details><summary>Mostra i numeri in una tabella</summary><div class="scroll"><table id="tTs"><thead><tr><th>Anno</th><th class="n">Donne uccise</th><th class="n">Margine del caso</th><th class="n">Femminicidi (Istat)</th><th class="n">Margine del caso</th><th class="n">Dal partner o dall'ex</th><th class="n">Margine del caso</th></tr></thead><tbody></tbody></table></div></details>
 <div class="two" style="margin-top:28px">
 <div><h3>La serie più lunga viene dai giornali</h3><p>Dal <span id="cddFrom"></span> la Casa delle donne di Bologna conta i femminicidi leggendo i giornali. Usa regole diverse da quelle dell'Istat, quindi i suoi numeri non vanno confrontati direttamente con quelli ufficiali. Però è l'unica serie che copre quasi vent'anni: va da un minimo di <span data-d="cdd_min"></span> a un massimo di <span data-d="cdd_max"></span> casi all'anno, e dopo il 2010 non mostra né una crescita né un calo chiari.</p><p class="small">Fonte: <a data-href="CDD-2023-FEM">I femminicidi in Italia, dati 2023</a>, pubblicato a novembre 2024.</p></div>
@@ -242,7 +242,7 @@ pre{overflow-x:auto;font-size:13px;background:var(--soft);padding:12px;border-ra
 <h2>Un calo annunciato non sempre è un calo reale</h2>
 <p>Quando le donne uccise sono circa un centinaio all'anno, il loro numero può salire o scendere parecchio anche se nella realtà non è cambiato nulla. Prima di dire «i femminicidi sono in calo» o «in aumento», bisogna chiedersi: questa differenza poteva capitare anche per caso? Ecco tre esempi recenti.</p>
 <div class="gaps" id="tests"></div>
-<p class="small">Per chi conosce la statistica: test esatto sul rapporto tra due conteggi di Poisson (binomiale condizionata), soglia del 5%. Dettagli in <a href="#metodo">Come abbiamo lavorato</a>.</p>
+<p class="small">Per chi conosce la statistica: test esatto sul rapporto tra due conteggi di Poisson (binomiale condizionata), soglia del 5%. Dettagli in <a href="#metodo">Come ho lavorato</a>.</p>
 </div></section>
 
 <section class="band" id="revisioni"><div class="wrap">
@@ -286,20 +286,16 @@ pre{overflow-x:auto;font-size:13px;background:var(--soft);padding:12px;border-ra
 </div></section>
 
 <section class="band" id="metodo"><div class="wrap">
-<h2>Come abbiamo lavorato</h2>
+<h2>Come ho lavorato</h2>
 <div class="two">
 <div>
-<p>Ogni numero di questa pagina viene da un documento pubblico. Nei file di dati, accanto a ogni numero, ci sono il link al documento e la data in cui è uscito. I numeri non sono scritti a mano nel testo: la pagina li legge direttamente dai file, così testo e dati non possono contraddirsi. Quando abbiamo preso un numero da un articolo di giornale invece che dal documento originale, lo segnaliamo. Non abbiamo stimato nessun numero, tranne due: le donne uccise dal partner o dall'ex nel 2019 e nel 2020, che abbiamo calcolato dalle percentuali pubblicate dall'Istat.</p>
-<p><b>Il conto ogni 100mila donne.</b> Usiamo le donne che vivono in Italia al 1° gennaio di ogni anno. L'Istat usa la media dell'anno, quindi i risultati possono differire di poco: per il <span data-y="IST-2024-TDU"></span> otteniamo <span data-d="tasso_donne_nostro"></span> donne uccise ogni 100mila, l'Istat pubblica <span data-v="IST-2024-TDU"></span>; per le donne uccise dal partner o dall'ex otteniamo <span data-d="tasso_partner_nostro"></span>, l'Istat <span data-v="IST-2024-TPA"></span>.</p>
-<p><b>Il margine del caso.</b> Per ogni anno calcoliamo entro quali valori il numero può muoversi solo per caso. Consideriamo reale un cambiamento tra due anni solo quando una differenza così grande capiterebbe per caso meno di 5 volte su 100. Guardando tutti gli anni dal 2019, i numeri dell'Istat non cambiano più di quanto il caso possa spiegare.</p>
+<p>Ogni numero di questa pagina viene da un documento pubblico. Nei file di dati, accanto a ogni numero, ci sono il link al documento e la data in cui è uscito. I numeri non sono scritti a mano nel testo: la pagina li legge direttamente dai file, così testo e dati non possono contraddirsi. Quando ho preso un numero da un articolo di giornale invece che dal documento originale, lo segnalo. Non ho stimato nessun numero, tranne due: le donne uccise dal partner o dall'ex nel 2019 e nel 2020, che ho calcolato dalle percentuali pubblicate dall'Istat.</p>
+<p><b>Il conto ogni 100mila donne.</b> Uso le donne che vivono in Italia al 1° gennaio di ogni anno. L'Istat usa la media dell'anno, quindi i risultati possono differire di poco: per il <span data-y="IST-2024-TDU"></span> ottengo <span data-d="tasso_donne_nostro"></span> donne uccise ogni 100mila, l'Istat pubblica <span data-v="IST-2024-TDU"></span>; per le donne uccise dal partner o dall'ex ottengo <span data-d="tasso_partner_nostro"></span>, l'Istat <span data-v="IST-2024-TPA"></span>.</p>
+<p><b>Il margine del caso.</b> Per ogni anno calcolo entro quali valori il numero può muoversi solo per caso. Considero reale un cambiamento tra due anni solo quando una differenza così grande capiterebbe per caso meno di 5 volte su 100. Guardando tutti gli anni dal 2019, i numeri dell'Istat non cambiano più di quanto il caso possa spiegare.</p>
 <details><summary>Dettagli per chi conosce la statistica</summary><p>Intervalli esatti di Poisson (metodo di Garwood). Variazioni tra due anni: test binomiale condizionato sul rapporto tra due conteggi di Poisson, con la popolazione trattata come costante (varia al massimo dello <span data-d="pop_var_max_pct"></span>% all'anno). Dispersione della serie Istat dal 2019: test del chi quadro, nessuna sovradispersione per i tre indicatori. Codice e calcoli sono nel progetto e si possono rifare.</p></details>
-<p><b>Limiti.</b> La popolazione del 2019 e del 2020 è quella precedente alla revisione del censimento, quindi è leggermente più alta del vero. I numeri del Ministero dell'Interno e di Non Una di Meno possono ancora cambiare: li abbiamo letti il 28 novembre 2026. Eures non entra nei confronti, perché il suo rapporto completo è a pagamento e copre solo una parte dell'anno.</p>
+<p><b>Limiti.</b> La popolazione del 2019 e del 2020 è quella precedente alla revisione del censimento, quindi è leggermente più alta del vero. I numeri del Ministero dell'Interno e di Non Una di Meno possono ancora cambiare: li ho letti il 28 novembre 2026. Eures non entra nei confronti, perché il suo rapporto completo è a pagamento e copre solo una parte dell'anno.</p>
 <p><b>Rispetto per le vittime.</b> La pagina non riporta nomi né dettagli dei singoli casi, e segue il Manifesto di Venezia, le regole dei giornalisti su come raccontare la violenza contro le donne.</p>
-<p><b>Licenze.</b> Puoi riutilizzare i dati raccolti qui citando la fonte (licenza CC BY 4.0) e il codice liberamente (licenza MIT). I dati dell'Istat si possono riutilizzare citando l'Istat. Per i numeri di Non Una di Meno e della Casa delle donne valgono le loro regole.</p>
-<h3>Correzioni e aggiornamenti</h3>
-<p class="small">Per segnalare un errore: andrea.peruca@gmail.com.</p>
-<ul class="small"><li>29 novembre 2026, versione 7: tutti i dati del Ministero dell'Interno ora vengono dai documenti originali. Aggiornati i numeri 2023-2025 alla versione di ottobre 2026 (per esempio le donne uccise nel 2025 passano da 97 a 99). Tolto un dato sul primo trimestre 2026 che compariva solo in un articolo di giornale e non nel rapporto ufficiale; al suo posto l'esempio usa il rapporto di ottobre.</li>
-<li>29 novembre 2026, versione 6: verificato sul documento originale il dato del primo semestre 2026 (Dossier Viminale 2026, pagina 5).</li><li>28 novembre 2026, versione 5: primo schermo più semplice, riassunto «In breve», fonti presentate in schede, legenda nel confronto, menu più corto, file scaricabili e anteprima per i social.</li><li>28 novembre 2026, versione 4: aggiunta la sezione su chi erano le donne uccise e chi le ha uccise; i cerchi delle donne non contate da una regola restano visibili; linguaggio rivisto per parlare di donne e non di «casi».</li><li>28 novembre 2026, versione 3: testi riscritti in modo più semplice.</li><li>28 novembre 2026, versione 2: aggiunti i link ai rapporti originali del Ministero dell'Interno; ora tutti i numeri vengono letti dai file di dati; aggiunte le tabelle e la lettura dei grafici con la tastiera.</li><li>28 novembre 2026, versione 1: prima pubblicazione.</li></ul>
+<p><b>Licenze.</b> Puoi riutilizzare i dati raccolti qui citando la fonte (licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>) e il codice liberamente (licenza MIT). I dati dell'Istat sono pubblicati con licenza <a href="https://www.istat.it/note-legali/">CC BY 4.0</a>: i tassi ogni 100mila donne, i margini del caso e i confronti tra anni sono mie elaborazioni, non dell'Istat. Per i numeri di Non Una di Meno e della Casa delle donne valgono le loro regole.</p>
 </div>
 <div>
 <h3>Scarica i dati</h3>
@@ -311,7 +307,12 @@ pre{overflow-x:auto;font-size:13px;background:var(--soft);padding:12px;border-ra
 <details><summary>Anteprima del file dei numeri</summary><pre id="csvPrev" data-notest></pre></details>
 </div>
 </div>
-<p class="foot"><b>Vuoi contribuire, segnalare un errore o darmi un suggerimento?</b> Scrivimi a <a href="mailto:andrea.peruca@gmail.com">andrea.peruca@gmail.com</a>. Andrea Peruca, progetto indipendente di data activism. Se subisci violenza, o la subisce una persona che conosci: 1522, gratuito, giorno e notte.</p>
+<div class="foot">
+<p class="sos"><b>Se subisci violenza, o la subisce una persona che conosci, chiama il <a href="tel:1522">1522</a>.</b> È gratuito e risponde giorno e notte.</p>
+<p><b>Vuoi contribuire, segnalare un errore o darmi un suggerimento?</b> Scrivimi a <a href="mailto:andrea.peruca@gmail.com">andrea.peruca@gmail.com</a>.</p>
+<p>Un progetto indipendente di Andrea Peruca, fatto da solo e senza scopo di lucro. Non è una testata giornalistica e non esce a cadenza fissa: lo aggiorno quando escono dati nuovi. Ho controllato ogni numero sulle fonti, ma può contenere errori: per decisioni importanti verifica sui documenti originali, che trovi in «Elenco di tutte le fonti».</p>
+<p><b>Privacy.</b> Questo sito non usa cookie né strumenti per contare o tracciare i visitatori. Lo ospita GitHub Pages, che per motivi di sicurezza registra gli indirizzi IP di chi visita le pagine (<a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement">informativa di GitHub</a>). Se mi scrivi, uso il tuo indirizzo email e quello che mi racconti solo per risponderti, e non li passo a nessuno.</p>
+</div>
 </div></section>
 
 <script id="data" type="application/json">__DATA__</script>
