@@ -56,10 +56,40 @@ jobs:
         with:
           path: _site
 
+  # Gli stessi test su Firefox e sul motore di Safari (WebKit)
+  browsers:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Dipendenze (versioni fissate)
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          python -m pip install --no-input -r requirements.txt
+          python -m playwright install --with-deps "$BROWSER"
+      - name: Build e test
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          python -I scripts/calcoli.py
+          python -I scripts/build.py --pubblica
+          python -I tests/test_pagina.py
+
   deploy:
     # Le proposte di modifica (pull request) vengono testate ma mai pubblicate
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
+    needs: [build, browsers]
     runs-on: ubuntu-latest
     permissions:
       pages: write
