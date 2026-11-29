@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # versione fissata: Playwright 1.49 supporta questa
     permissions:
       contents: read
     steps:
@@ -58,7 +58,7 @@ jobs:
 
   # Gli stessi test su Firefox e sul motore di Safari (WebKit)
   browsers:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # versione fissata: Playwright 1.49 supporta questa
     permissions:
       contents: read
     strategy:
@@ -90,7 +90,7 @@ jobs:
     # Le proposte di modifica (pull request) vengono testate ma mai pubblicate
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [build, browsers]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # versione fissata: Playwright 1.49 supporta questa
     permissions:
       pages: write
       id-token: write
