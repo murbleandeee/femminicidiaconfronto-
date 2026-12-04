@@ -2,7 +2,7 @@
 #   pip-compile --generate-hashes --strip-extras requirements.in
 # e contiene anche le dipendenze indirette, ognuna con la sua impronta digitale.
 jinja2==3.1.4
-playwright==1.49.1
+playwright==1.65.2
 pytest==8.3.4
 ruff==0.8.4
 scipy==1.14.1
