@@ -31,9 +31,9 @@
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
-<aside aria-label="Numero antiviolenza"><p class="help">Se subisci violenza, o la subisce una persona che conosci, chiama il <b><a href="tel:1522">1522</a></b>. È gratuito, risponde giorno e notte e parla anche altre lingue.</p></aside>
+<aside aria-label="Numero antiviolenza"><p class="help">Se subisci violenza, o la subisce una persona che conosci, chiama il <a class="sos-num" href="tel:1522">1522</a>. È gratuito, risponde giorno e notte e parla anche altre lingue.</p></aside>
 {% macro fonte(r) %}<a href="{{ r.url }}">{{ r.documento }}</a>, pubblicato a {{ r.pubblicato|mese }}{% endmacro %}
-<header class="band top"><div class="wrap">
+<header class="band top"><div class="wrap testa">
 <div class="hero">
 <div>
 <h1>Nel {{ I }} in Italia sono state uccise {{ n.DU }} donne. Quanti di questi omicidi sono femminicidi? Dipende da chi fa il conto.</h1>
@@ -66,8 +66,8 @@
 <span style="--c:var(--red)">uccisa dal partner o dall'ex ({{ n.PAR }})</span>
 <span style="--c:var(--blue)">uccisa da un altro familiare ({{ n.PAR2 }})</span>
 <span style="--c:var(--sky)">uccisa da un'altra persona, con particolare violenza sul corpo ({{ n.ALT }})</span>
-<span style="--c:var(--ink)">uccisa da un'altra persona, senza elementi di femminicidio ({{ der.istat_non_classificati }})</span>
-<span style="--c:var(--faint)">non contata dalla regola scelta: è stata uccisa anche lei</span>
+<span style="--c:var(--rest)">uccisa da un'altra persona, senza elementi di femminicidio ({{ der.istat_non_classificati }})</span>
+<span style="--c:transparent;--b:var(--faint)">non contata dalla regola scelta: è stata uccisa anche lei</span>
 </div>
 <div class="readout" aria-live="polite">
 <p data-livello="0"><b>{{ n.DU }} donne uccise.</b> Sono tutti gli omicidi in cui la vittima è una donna, per qualsiasi motivo. È il numero di partenza sia dell'Istat sia del Ministero dell'Interno.</p>
@@ -152,7 +152,7 @@
 {% endif %}
 {% endfor %}
 </div>
-<div class="small">{% for nota in p.note %}<p>{{ nota }}</p>{% endfor %}</div>
+<div class="nota">{% for nota in p.note %}<p>{{ nota }}</p>{% endfor %}</div>
 </div>
 {% endfor %}
 </div></section>
@@ -162,9 +162,9 @@
 <p>Ogni anno il numero sale o scende un po'. Anche se la situazione reale resta la stessa, il numero di donne uccise in un anno può cambiare di circa {{ der.semiampiezza_caso_donne }} in più o in meno senza un motivo preciso. Le barrette verticali mostrano questo margine per ogni anno.</p>
 <div class="ctrl" role="group" aria-label="Scegli come contare"><button type="button" data-modo="n" aria-pressed="true">Numero di donne</button><button type="button" data-modo="r" aria-pressed="false">Ogni 100mila donne residenti</button></div>
 <div class="fig" data-notest><svg id="grafico" tabindex="0" role="img" aria-label="Andamento negli anni. Usa le frecce sinistra e destra per leggere i numeri di ogni anno."></svg></div>
-<p class="small" id="lettura" aria-live="polite">Tocca il grafico, oppure usa le frecce della tastiera, per leggere i numeri di ogni anno.</p>
+<p class="nota" id="lettura" aria-live="polite">Tocca il grafico, oppure usa le frecce della tastiera, per leggere i numeri di ogni anno.</p>
 <div class="key"><span style="--c:var(--ink)">donne uccise</span><span style="--c:var(--red)">femminicidi secondo l'Istat</span><span style="--c:var(--blue)">uccise dal partner o dall'ex</span></div>
-<p class="small">Linee piene: dati definitivi dell'Istat.{% if V > I %} Cerchi vuoti: dati provvisori del Ministero dell'Interno per il {{ V }}, perché al {{ aggiornato|giorno }} l'Istat non ha ancora pubblicato i suoi.{% endif %} Per {{ anni_derivati }} il numero di donne uccise dal partner o dall'ex l'ho calcolato io dalle percentuali pubblicate dall'Istat.</p>
+<p class="nota">Linee piene: dati definitivi dell'Istat.{% if V > I %} Cerchi vuoti: dati provvisori del Ministero dell'Interno per il {{ V }}, perché al {{ aggiornato|giorno }} l'Istat non ha ancora pubblicato i suoi.{% endif %} Per {{ anni_derivati }} il numero di donne uccise dal partner o dall'ex l'ho calcolato io dalle percentuali pubblicate dall'Istat.</p>
 <details><summary>Mostra i numeri in una tabella</summary><div class="scroll"><table><thead><tr><th>Anno</th><th class="n">Donne uccise</th><th class="n">Margine del caso</th><th class="n">Femminicidi (Istat)</th><th class="n">Margine del caso</th><th class="n">Dal partner o dall'ex</th><th class="n">Margine del caso</th></tr></thead><tbody>
 {% for anno, punti in tabella_serie %}
 <tr><td>{{ anno }}{% if anno > I %} (provvisorio){% endif %}</td>{% for p in punti %}<td class="n">{{ p.n[0]|n if p else "n.d." }}</td><td class="n">{% if p %}da {{ p.n[1]|n(1) }} a {{ p.n[2]|n(1) }}{% endif %}</td>{% endfor %}</tr>
@@ -188,11 +188,16 @@
 <p>Quando le donne uccise sono circa un centinaio all'anno, il loro numero può salire o scendere parecchio anche se nella realtà non è cambiato nulla. Prima di dire «i femminicidi sono in calo» o «in aumento», bisogna chiedersi se questa differenza poteva capitare anche per caso. Ecco tre esempi recenti.</p>
 <div class="gaps">
 {% for t in racconti %}
-<div class="test"><h3>{{ t.titolo }}: {{ t.testa }}</h3><p class="verdict">{{ t.fonte }}, dal {{ t.anni[0] }} al {{ t.anni[1] }}: da {{ t.r.da }} a {{ t.r.a }} ({{ "+" if t.r.variazione_pct > 0 }}{{ t.r.variazione_pct|n(1) }}%)</p>
-{% if t.r.alla_pari %}<p class="small">Per confrontare i due anni alla pari uso per il {{ t.anni[0] }} il numero pubblicato a {{ t.r.alla_pari.pubblicato|mese }}, cioè a una distanza dalla fine dell'anno simile a quella del numero del {{ t.anni[1] }} ({{ t.r.alla_pari.pubblicato_a|mese }}). Oggi il {{ t.anni[0] }} è salito a {{ t.r.alla_pari.valore_attuale }}, e anche il numero del {{ t.anni[1] }} può ancora cambiare.{% if 'ripreso da' in t.r.alla_pari.documento %} Attenzione: il numero di {{ t.r.alla_pari.pubblicato|mese }} l'ho trovato solo in un articolo di {{ t.r.alla_pari.documento.split('ripreso da ')[1].rstrip(')') }}, non nel documento originale del Ministero.{% endif %}</p>{% endif %}
+<div class="test"><h3>{{ t.titolo }}: {{ t.testa }}</h3>
+<p class="salto"><span>{{ t.r.da }}</span> → <span class="red">{{ t.r.a }}</span> <small>{{ "+" if t.r.variazione_pct > 0 }}{{ t.r.variazione_pct|n(1) }}%</small></p>
+<p class="verdict">{{ t.fonte }}, dal {{ t.anni[0] }} al {{ t.anni[1] }}</p>
 <div class="range" aria-hidden="true"><div class="zone" style="left:{{ t.zona[0] }};width:{{ t.zona[1] }}"></div><div class="mk" style="left:{{ t.pos_da }}"></div><div class="mk now" style="left:{{ t.pos_a }}"></div><span class="tx" style="left:{{ t.zona[0] }}">{{ t.basso }}</span><span class="tx" style="left:calc({{ t.zona[0] }} + {{ t.zona[1] }})">{{ t.alto }}</span></div>
-<p class="small">La fascia blu dice che, anche se nulla fosse cambiato, il numero dell'anno dopo poteva essere tra {{ t.basso }} e {{ t.alto }}: è larga perché anche il numero dell'anno prima dipende in parte dal caso. La linea nera è l'anno prima, quella rossa l'anno dopo.</p>
-<p>{{ t.testo }}{% if t.caso %} <span class="small">{{ t.caso }}</span>{% endif %}</p></div>
+<p class="esito">{{ t.testo }}</p>
+{% if t.caso %}<p class="nota">{{ t.caso }}</p>{% endif %}
+<details><summary>Come leggere questo confronto</summary>
+<p class="nota">La fascia blu dice che, anche se nulla fosse cambiato, il numero dell'anno dopo poteva essere tra {{ t.basso }} e {{ t.alto }}: è larga perché anche il numero dell'anno prima dipende in parte dal caso. La linea nera è l'anno prima, quella rossa l'anno dopo.</p>
+{% if t.r.alla_pari %}<p class="nota">Per confrontare i due anni alla pari uso per il {{ t.anni[0] }} il numero pubblicato a {{ t.r.alla_pari.pubblicato|mese }}, cioè a una distanza dalla fine dell'anno simile a quella del numero del {{ t.anni[1] }} ({{ t.r.alla_pari.pubblicato_a|mese }}). Oggi il {{ t.anni[0] }} è salito a {{ t.r.alla_pari.valore_attuale }}, e anche il numero del {{ t.anni[1] }} può ancora cambiare.{% if 'ripreso da' in t.r.alla_pari.documento %} Attenzione: il numero di {{ t.r.alla_pari.pubblicato|mese }} l'ho trovato solo in un articolo di {{ t.r.alla_pari.documento.split('ripreso da ')[1].rstrip(')') }}, non nel documento originale del Ministero.{% endif %}</p>{% endif %}
+</details></div>
 {% endfor %}
 </div>
 <p class="small">Per chi conosce la statistica: test esatto sul rapporto tra due conteggi di Poisson (binomiale condizionata), soglia del 5%. Dettagli in <a href="#metodo">Come ho lavorato</a>.</p>
@@ -201,6 +206,13 @@
 <section class="band" id="revisioni"><div class="wrap">
 <div class="two">
 <div><h2>I numeri di un anno possono cambiare anche dopo</h2><p>I numeri del Ministero dell'Interno sono provvisori, perché vengono raccolti mentre le indagini sono ancora in corso. Un caso può essere aggiunto in ritardo, oppure cambiare categoria quando le indagini chiariscono cosa è successo. Anche l'Istat e le associazioni correggono i loro numeri. Per questo, quando si cita un numero, bisogna dire anche quando è stato pubblicato.</p>
+{% if gradini %}<figure class="gradini" aria-label="Le versioni del numero di donne uccise nel {{ esempio[0].anno }} secondo il Ministero dell'Interno">
+<div class="gbox"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="{{ gradini.linea }}"/>{% if gradini.istat_y is not none %}<line class="ist" x1="0" x2="100" y1="{{ gradini.istat_y }}" y2="{{ gradini.istat_y }}"/>{% endif %}</svg>
+{% if gradini.istat_y is not none %}<span class="gist" style="top:{{ gradini.istat_y }}%">Istat {{ gradini.istat }}</span>{% endif %}
+{% for p in gradini.punti %}<a class="gp" href="{{ p.url }}" title="{{ p.documento }}" style="left:{{ p.x }}%;top:{{ p.y }}%"><b>{{ p.valore }}</b></a>{% endfor %}</div>
+<div class="gmesi" aria-hidden="true">{% for p in gradini.punti %}<span style="left:{{ p.x }}%">{{ p.mese }}<br>{{ p.anno }}</span>{% endfor %}</div>
+<figcaption class="nota">Le donne uccise nel {{ esempio[0].anno }} secondo il Ministero dell'Interno, versione dopo versione. Ogni punto è un rapporto, in basso il mese in cui è uscito; i rapporti sono messi in fila, non in scala di tempo. L'asse non parte da zero: conta il valore scritto su ogni punto.</figcaption>
+</figure>{% endif %}
 {% if esempio %}<p>Per esempio, per il {{ esempio[0].anno }} il Ministero dell'Interno ha contato prima {% for r in esempio %}{{ r.valore }}{{ ", poi " if not loop.last }}{% endfor %} donne uccise.{% if esempio_istat %} L'Istat ne conta {{ esempio_istat.valore|n }}.{% endif %}</p>{% endif %}
 </div>
 <div class="scroll"><table><thead><tr><th>Chi e che cosa</th><th class="n">Anno</th><th>Numeri pubblicati, dal più vecchio al più recente</th></tr></thead><tbody>
@@ -219,7 +231,7 @@
 <div class="row"><div class="lab"><b>{{ etichetta }}</b><span>{{ tutte }} donne uccise</span></div><div class="track bare"><div class="bk" style="width:{{ tutte|quota(max_reato) }}"></div><div class="fg" style="width:{{ reato|quota(max_reato) }}"></div></div><div class="v">{{ reato }}</div></div>
 {% endfor %}
 </div>
-<p class="small">Barra grigia: tutte le donne uccise nel periodo. Barra rossa: le donne uccise per cui si indaga per femminicidio. Tutti i numeri vengono dai documenti originali del Ministero dell'Interno, elencati qui sotto. Per confronto, Non Una di Meno, con la sua definizione, conta {{ nudm.valore|n }} femminicidi nel {{ nudm.anno }}{% if not nudm.anno_completo %} fino al {{ nudm.periodo[11:]|giorno(false) }}{% endif %}.</p>
+<p class="nota">Barra grigia: tutte le donne uccise nel periodo. Barra rossa: le donne uccise per cui si indaga per femminicidio. Tutti i numeri vengono dai documenti originali del Ministero dell'Interno, elencati qui sotto. Per confronto, Non Una di Meno, con la sua definizione, conta {{ nudm.valore|n }} femminicidi nel {{ nudm.anno }}{% if not nudm.anno_completo %} fino al {{ nudm.periodo[11:]|giorno(false) }}{% endif %}.</p>
 <ul class="small">{% for r in documenti_reato %}<li><a href="{{ r.url }}">{{ r.documento }}</a></li>{% endfor %}</ul>
 </div></section>
 

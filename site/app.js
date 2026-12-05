@@ -61,6 +61,7 @@ function disegna() {
   const x = (anno) => m.l + ((anno - primo) / (ultimo - primo)) * (W - m.l - m.r);
   const y = (v) => H - m.b - (v / massimo) * (H - m.t - m.b);
   const parti = [];
+  const etichette = [];
   for (const [valore, etichetta] of tacche) {
     parti.push(elemento("line", { x1: m.l, x2: W - m.r, y1: y(valore), y2: y(valore), stroke: "var(--rule)" }));
     parti.push(elemento("text", { x: m.l - 8, y: y(valore) + 5, "text-anchor": "end" }, etichetta));
@@ -68,10 +69,6 @@ function disegna() {
   G.anni.forEach((anno, i) => {
     if (!stretto || i % 2 === 0 || anno === ultimo) parti.push(elemento("text", { x: x(anno), y: H - 10, "text-anchor": "middle" }, anno));
   });
-  if (ultimo > G.ultimoIstat) {
-    parti.push(elemento("text", { x: stretto ? W - 2 : x(ultimo), y: m.t - 6, "text-anchor": stretto ? "end" : "middle", style: "fill:var(--mute)" },
-      stretto ? `${ultimo} provvisorio` : "provvisorio"));
-  }
   if (annoScelto) parti.push(elemento("line", { x1: x(annoScelto), x2: x(annoScelto), y1: m.t, y2: H - m.b, stroke: "var(--mute)", "stroke-dasharray": "3 3" }));
   G.linee.forEach((linea, i) => {
     const scarto = (i - 1) * (stretto ? 5 : 7);
@@ -88,9 +85,20 @@ function disegna() {
     }
     if (!stretto) {
       const ultimoDefinitivo = definitivi[definitivi.length - 1];
-      parti.push(elemento("text", { x: x(ultimo) + 16, y: y(ultimoDefinitivo[modo][0]) + 5, style: `fill:${linea.colore};font-weight:700` }, linea.etichetta));
+      etichette.push({ y: y(ultimoDefinitivo[modo][0]) + 5, colore: linea.colore, testo: linea.etichetta });
     }
   });
+  // Le etichette a destra non si sovrappongono: se due linee finiscono vicine, si allargano
+  etichette.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < etichette.length; i++) etichette[i].y = Math.max(etichette[i].y, etichette[i - 1].y + 18);
+  for (const e of etichette) parti.push(elemento("text", { x: x(ultimo) + 16, y: e.y, style: `fill:${e.colore};font-weight:700` }, e.testo));
+  // «provvisorio» sta accanto al cerchio vuoto più alto dell'ultimo anno; sui telefoni in alto a destra
+  const provvisori = G.linee.flatMap((l) => l.punti.filter((p) => p.provvisorio).map((p) => y(p[modo][0])));
+  if (provvisori.length) {
+    parti.push(stretto
+      ? elemento("text", { x: W - 2, y: m.t - 6, "text-anchor": "end", style: "fill:var(--mute)" }, `${ultimo} provvisorio`)
+      : elemento("text", { x: x(ultimo) - 12, y: Math.min(...provvisori) + 5, "text-anchor": "end", style: "fill:var(--mute)" }, "provvisorio"));
+  }
   svg.replaceChildren(...parti);
 }
 
