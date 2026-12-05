@@ -1,6 +1,6 @@
 anno,donne_residenti_1gen,fonte,url,note
-2019,30685478,Istat (via Tuttitalia),https://www.tuttitalia.it/statistiche/popolazione-eta-sesso-stato-civile-2019/,Valore anagrafico precedente alla revisione censuaria: leggermente sovrastimato
-2020,30591392,Istat (via Tuttitalia),https://www.tuttitalia.it/statistiche/popolazione-eta-sesso-stato-civile-2020/,Valore anagrafico precedente alla revisione censuaria: leggermente sovrastimato
+2019,30685478,Istat (via Tuttitalia),https://www.tuttitalia.it/statistiche/popolazione-eta-sesso-stato-civile-2019/,Già corretto con il censimento permanente (l'anagrafe Istat al 1/1/2019 riportava 30.974.780)
+2020,30591392,Istat (via Tuttitalia),https://www.tuttitalia.it/statistiche/popolazione-eta-sesso-stato-civile-2020/,Già corretto con il censimento permanente
 2021,30369987,Istat (via Tuttitalia),https://www.tuttitalia.it/statistiche/popolazione-eta-sesso-stato-civile-2021/,
 2022,30211177,Istat (via Tuttitalia),https://www.tuttitalia.it/statistiche/popolazione-eta-sesso-stato-civile-2022/,
 2023,30182369,Istat (via Tuttitalia),https://www.tuttitalia.it/statistiche/popolazione-eta-sesso-stato-civile-2023/,

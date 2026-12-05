@@ -16,14 +16,27 @@ jobs:
   fonti:
     runs-on: ubuntu-24.04
     permissions:
-      contents: read
+      # Serve per salvare in data/documenti.csv le copie su Internet Archive e le impronte nuove
+      contents: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          persist-credentials: false
       - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
         with:
           python-version: "3.12"
       # Lo script usa solo la libreria standard di Python: nessuna dipendenza da installare
+      # Prima le copie e le impronte venivano chieste ma non salvate: ora finiscono in data/documenti.csv
       - name: Controlla link, impronte e copie su Internet Archive
-        run: python scripts/fonti.py --archivia
+        id: controllo
+        run: python scripts/fonti.py --archivia --aggiorna
+      - name: Salva le copie e le impronte nuove
+        if: always() && steps.controllo.outcome != 'skipped'
+        run: |
+          if git diff --quiet -- data/documenti.csv; then
+            echo "Niente di nuovo da salvare"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/documenti.csv
+          git commit -m "Fonti: copie su Internet Archive e impronte aggiornate"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
