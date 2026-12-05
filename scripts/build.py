@@ -124,6 +124,28 @@ def confronto_raccontato(chiave, titolo, fonte, r, confronti):
             "basso": basso, "alto": alto, "zona": (pos(basso), f"{(alto - basso) / (b - a) * 100:.1f}%"), "pos_da": pos(r["da"]), "pos_a": pos(r["a"])}
 
 
+def gradini_revisioni(versioni, istat):
+    """Le versioni di un numero come gradini: in orizzontale l'ordine di pubblicazione, in verticale il valore.
+
+    Le posizioni sono in percentuale, così le etichette restano testo HTML che si ingrandisce con il browser.
+    L'asse verticale non parte da zero: ogni punto porta scritto il suo valore.
+    """
+    valori = [int(v["valore"]) for v in versioni] + ([int(istat["valore"])] if istat else [])
+    basso, alto = min(valori) - 2, max(valori) + 2
+    x = lambda i: 6 + i / max(1, len(versioni) - 1) * 88
+    y = lambda v: (alto - v) / (alto - basso) * 100
+    punti = [{"x": round(x(i), 1), "y": round(y(int(v["valore"])), 1), "valore": int(v["valore"]),
+              "mese": MESI[int(v["versione"][5:7]) - 1][:3], "anno": v["versione"][:4],
+              "url": v["url"], "documento": v["documento"]} for i, v in enumerate(versioni)]
+    linea = []
+    for i, pt in enumerate(punti):
+        if i:
+            linea.append(f"{pt['x']},{punti[i - 1]['y']}")
+        linea.append(f"{pt['x']},{pt['y']}")
+    return {"punti": punti, "linea": " ".join(linea), "istat_y": round(y(int(istat["valore"])), 1) if istat else None,
+            "istat": int(istat["valore"]) if istat else None}
+
+
 def modello(d, calc):
     oss = d["osservazioni"]
     o = {r["id"]: r for r in oss}
@@ -229,6 +251,7 @@ def modello(d, calc):
     chiave_esempio = max((k for k in versioni if k[:2] == ("viminale", "donne_uccise")), key=lambda k: len(versioni[k]), default=None)
     esempio = cambi[chiave_esempio] if chiave_esempio else None
     esempio_istat = intero("istat", "donne_uccise", chiave_esempio[2]) if chiave_esempio else None
+    gradini = gradini_revisioni(versioni[chiave_esempio], esempio_istat) if chiave_esempio else None
 
     # 7. Il nuovo reato
     reato = sorted((r for r in oss if r["indicatore"] == "femminicidi_art577bis"), key=lambda r: r["periodo"])
@@ -258,7 +281,7 @@ def modello(d, calc):
         "grafico": grafico, "tabella_serie": tabella_serie, "cdd": cdd, "max_cdd": max_cdd,
         "racconti": racconti, "tv": confronti["viminale_donne_uccise"],
         "tendenze": calc["tendenze"], "disp": calc["dispersione"],
-        "versioni": versioni, "esempio": esempio,
+        "versioni": versioni, "esempio": esempio, "gradini": gradini,
         "esempio_istat": esempio_istat, "nomi_indicatori": nomi_indicatori,
         "barre_reato": barre_reato, "max_reato": max_reato, "ultimo_reato": ultimo_reato,
         "reato_du": int(stesso(ultimo_reato, "donne_uccise")["valore"]), "reato_par": int(stesso(ultimo_reato, "uccise_da_partner_ex")["valore"]),
