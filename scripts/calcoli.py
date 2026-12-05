@@ -176,7 +176,8 @@ def calcola(dati):
     controlla(du is not None and par is not None, f"per il periodo {reato['periodo']} mancano le donne uccise o quelle uccise dal partner")
     controlla(leg <= par <= du, "femminicidi, uccise dal partner e donne uccise non sono in ordine")
 
-    partner = [val("istat", "uccise_da_partner_ex", y) for y in ist_anni] + [val("viminale", "uccise_da_partner_ex", y) for y in range(i1 + 1, v1 + 1)]
+    # Il minimo e il massimo usano solo i dati definitivi dell'Istat; i provvisori del Ministero si citano a parte
+    partner = [val("istat", "uccise_da_partner_ex", y) for y in ist_anni]
     donne = [val("istat", "donne_uccise", y) for y in ist_anni]
     cdd_serie = sorted((r["anno"], int(r["valore"])) for r in interi if r["fonte"] == "casadonne")
     cdd = [v for _, v in cdd_serie]
@@ -185,6 +186,7 @@ def calcola(dati):
     derivati = {
         "primo_anno_istat": i0, "ultimo_anno_istat": i1, "ultimo_anno_viminale": v1,
         "partner_min": min(partner), "partner_max": max(partner),
+        "partner_provvisorio": val("viminale", "uccise_da_partner_ex", v1) if v1 > i1 else None,
         "donne_min": min(donne), "donne_max": max(donne),
         "reato_periodo": reato["periodo"],
         "reato_partner_non_femminicidio": par - leg,
@@ -196,7 +198,7 @@ def calcola(dati):
         "tasso_donne_nostro": tasso("istat:donne_uccise"),
         "tasso_partner_nostro": tasso("istat:uccise_da_partner_ex"),
         "semiampiezza_caso_donne": round((stats.poisson.ppf(0.975, media_du) - stats.poisson.ppf(0.025, media_du)) / 2),
-        # dal 2021: popolazione dopo la revisione del censimento
+        # dal 2021: tra il 2020 e il 2021 la popolazione cambia anche per la correzione del censimento
         "pop_var_max_pct": round(max(abs(pop[y + 1] - pop[y]) / pop[y] * 100 for y in pop if y >= 2021 and y + 1 in pop), 1),
         "cdd_min": min(cdd), "cdd_max": max(cdd),
         "rischio_anziane_volte": round(float(per_id[f"IST-{i1}-T7584"]["valore"] / per_id[f"IST-{i1}-TDU"]["valore"]), 1),
