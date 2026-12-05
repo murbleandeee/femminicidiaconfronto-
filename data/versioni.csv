@@ -1,7 +1,7 @@
 fonte,indicatore,anno,valore,versione,documento,url
 viminale,donne_uccise,2022,125,2023-03-08,Report Polizia criminale 8 marzo 2023 (ripreso da ANSA),https://lavocedinewyork.com/ansa/2023/03/08/aumentano-i-femminicidi-in-un-anno-125-donne-uccise
-viminale,donne_uccise,2022,128,2024-03-07,Report 8 marzo 2024 (ripreso da AGI),https://www.agi.it/cronaca/news/2024-03-08/8-marzo-violenza-donne-omicidi-reati-codice-rosso-25602829/
-viminale,donne_uccise,2022,130,2026-01-19,Report omicidi anno 2025 (ripreso da Avvenire),https://www.avvenire.it/attualita/il-viminale-nel-2025-i-femminicidi-sono-diminuiti-del-18_103426
+viminale,donne_uccise,2022,128,2024-03-08,"Ministero dell'Interno, Servizio analisi criminale - 8 marzo. Donne vittime di violenza, marzo 2024 (p. 27)",https://www.poliziadistato.it/statics/27/report-8-marzo-donne-vittime-di-violenza.pdf
+viminale,donne_uccise,2022,130,2026-01-19,Report omicidi anno 2025,https://www.interno.gov.it/sites/default/files/2026-01/report-omicidi-anno-2025.pdf
 istat,donne_uccise,2022,126,2023-11-24,Istat - Vittime di omicidio. Anno 2022,https://www.istat.it/it/files/2023/11/Vittime-di-omicidio-2022.pdf
 viminale,donne_uccise,2024,113,2025-03-14,Report 8 marzo 2025 (ripreso da AGI),https://www.agi.it/cronaca/news/2025-03-14/meno-femminicidi-nel-2024-aumentano-violenze-sessuali-e-lo-stalking-30434009/
 viminale,donne_uccise,2024,117,2025-10-15,Report I-III trimestre 2025 (ripreso da QN),https://www.quotidiano.net/speciali/qn-x-le-donne/oltre-70-donne-uccise-nel-fb2e232c
@@ -16,7 +16,8 @@ nudm,femminicidi_osservatorio,2025,84,2026-01-08,Osservatorio NUDM (ripreso da D
 nudm,femminicidi_osservatorio,2025,88,2026-11-28,Osservatorio NUDM - pagina 2025,https://osservatorionazionale.nonunadimeno.net/anno/2025/
 viminale,donne_uccise,2024,119,2026-05-08,"Ministero dell'Interno, Servizio analisi criminale - Omicidi volontari e femminicidi, maggio 2026",https://www.interno.gov.it/sites/default/files/2026-05/report_omicidi_e_femminicidi_i_trimestre_2026.pdf
 viminale,donne_uccise,2024,119,2026-10-13,"Ministero dell'Interno, Servizio analisi criminale - Omicidi volontari e femminicidi, ottobre 2026",https://www.interno.gov.it/sites/default/files/2026-10/report_omicidi_iii_trimestre.pdf
-viminale,donne_uccise,2023,120,2024-03-07,Report 8 marzo 2024 (ripreso da AGI),https://www.agi.it/cronaca/news/2024-03-08/8-marzo-violenza-donne-omicidi-reati-codice-rosso-25602829/
+viminale,donne_uccise,2023,120,2024-03-08,"Ministero dell'Interno, Servizio analisi criminale - 8 marzo. Donne vittime di violenza, marzo 2024 (p. 27)",https://www.poliziadistato.it/statics/27/report-8-marzo-donne-vittime-di-violenza.pdf
+viminale,donne_uccise,2023,120,2026-01-19,Report omicidi anno 2025,https://www.interno.gov.it/sites/default/files/2026-01/report-omicidi-anno-2025.pdf
 viminale,donne_uccise,2023,119,2026-10-13,"Ministero dell'Interno, Servizio analisi criminale - Omicidi volontari e femminicidi, ottobre 2026",https://www.interno.gov.it/sites/default/files/2026-10/report_omicidi_iii_trimestre.pdf
 viminale,donne_uccise,2025,97,2026-01-19,Report omicidi anno 2025,https://www.interno.gov.it/sites/default/files/2026-01/report-omicidi-anno-2025.pdf
 viminale,donne_uccise,2025,97,2026-05-08,"Ministero dell'Interno, Servizio analisi criminale - Omicidi volontari e femminicidi, maggio 2026",https://www.interno.gov.it/sites/default/files/2026-05/report_omicidi_e_femminicidi_i_trimestre_2026.pdf
