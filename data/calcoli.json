@@ -10,12 +10,13 @@
   "reato_periodo": "2026-01-01/2026-09-30",
   "reato_partner_non_femminicidio": 23,
   "reato_quota_pct": 22,
+  "reato_quota_partner_pct": 39,
   "istat_non_classificati": 10,
   "istat_famiglia_coppia": 99,
   "istat_altri_autori": 17,
   "tasso_donne_nostro": 0.385,
   "tasso_partner_nostro": 0.206,
-  "semiampiezza_caso_femminicidi": 20,
+  "semiampiezza_caso_donne": 21,
   "pop_var_max_pct": 0.5,
   "cdd_min": 84,
   "cdd_max": 134,
@@ -30,19 +31,25 @@
    "media": 117.5,
    "chi2": 1.03,
    "gdl": 5,
-   "p_value": 0.96
+   "p_value": 0.96,
+   "p_meno": 0.04,
+   "potenza_varianza_doppia_su100": 35
   },
   "femminicidi_stima_onu": {
    "media": 103.0,
    "chi2": 0.74,
    "gdl": 5,
-   "p_value": 0.981
+   "p_value": 0.981,
+   "p_meno": 0.019,
+   "potenza_varianza_doppia_su100": 35
   },
   "uccise_da_partner_ex": {
    "media": 65.2,
    "chi2": 1.03,
    "gdl": 5,
-   "p_value": 0.96
+   "p_value": 0.96,
+   "p_meno": 0.04,
+   "potenza_varianza_doppia_su100": 35
   }
  },
  "serie": {
@@ -672,14 +679,21 @@
     2024,
     2025
    ],
-   "da": 119,
+   "alla_pari": {
+    "valore": 117,
+    "pubblicato": "2025-10-15",
+    "documento": "Report I-III trimestre 2025 (ripreso da QN)",
+    "pubblicato_a": "2026-10-13",
+    "valore_attuale": 119
+   },
+   "da": 117,
    "a": 99,
-   "variazione_pct": -16.8,
-   "p_value": 0.198,
+   "variazione_pct": -15.4,
+   "p_value": 0.247,
    "significativa_5pct": false,
    "intervallo_atteso_se_nulla_cambia": [
-    98,
-    141
+    88,
+    149
    ]
   },
   "istat_femminicidi": {
@@ -687,14 +701,15 @@
     2023,
     2024
    ],
+   "alla_pari": null,
    "da": 96,
    "a": 106,
    "variazione_pct": 10.4,
    "p_value": 0.527,
    "significativa_5pct": false,
    "intervallo_atteso_se_nulla_cambia": [
-    77,
-    116
+    70,
+    126
    ]
   },
   "viminale_partner": {
@@ -702,15 +717,32 @@
     2024,
     2025
    ],
+   "alla_pari": null,
    "da": 61,
    "a": 62,
    "variazione_pct": 1.6,
    "p_value": 1.0,
    "significativa_5pct": false,
    "intervallo_atteso_se_nulla_cambia": [
-    46,
-    77
+    41,
+    85
    ]
+  }
+ },
+ "tendenze": {
+  "casadonne_lunga": {
+   "da": 2010,
+   "a": 2023,
+   "pct_anno": -1.7,
+   "p_value": 0.006,
+   "significativa_5pct": true
+  },
+  "casadonne_recente": {
+   "da": 2014,
+   "a": 2023,
+   "pct_anno": -0.8,
+   "p_value": 0.424,
+   "significativa_5pct": false
   }
  }
 }

@@ -7,7 +7,9 @@ esce un anno nuovo, i calcoli lo usano da soli.
 Uso:  python3 -I scripts/calcoli.py   (scrive data/calcoli.json)
 """
 import json
+from datetime import date
 
+import numpy as np
 from scipy import stats
 
 from dati import ROOT, carica
@@ -23,24 +25,77 @@ def garwood(k):
     return float(basso), float(stats.chi2.ppf(0.975, 2 * (k + 1)) / 2)
 
 
-def confronta(k1, k2):
-    """Due conteggi a confronto, con la popolazione quasi costante.
+def p_confronto(k1, k2):
+    """Test esatto: se il rischio non è cambiato, dato il totale k1+k2, k2 segue una Binomiale(k1+k2, 0,5)."""
+    return float(stats.binomtest(k2, k1 + k2, 0.5).pvalue)
 
-    Se il rischio non è cambiato, dato il totale k1+k2, k2 segue una Binomiale(k1+k2, 0,5).
-    L'intervallo dice dove cadrebbe il 95% dei valori se il rischio restasse quello di k1.
+
+def fascia_compatibile(k1):
+    """I valori del secondo anno che lo stesso test non distingue dal caso, partendo da k1.
+
+    È l'inversione del test di p_confronto, quindi la fascia e il verdetto non possono
+    contraddirsi: un valore è fuori dalla fascia se e solo se la differenza è significativa.
+    (Una fascia di Poisson centrata su k1 sarebbe più stretta, perché tratterebbe k1 come esatto.)
     """
-    p = float(stats.binomtest(k2, k1 + k2, 0.5).pvalue)
+    dentro = [k2 for k2 in range(0, 3 * k1 + 30) if p_confronto(k1, k2) >= 0.05]
+    return [min(dentro), max(dentro)]
+
+
+def confronta(k1, k2):
+    """Due conteggi a confronto, con la popolazione quasi costante."""
+    p = p_confronto(k1, k2)
     return {"da": k1, "a": k2, "variazione_pct": round((k2 - k1) / k1 * 100, 1),
             "p_value": round(p, 3), "significativa_5pct": p < 0.05,
-            "intervallo_atteso_se_nulla_cambia": [int(stats.poisson.ppf(0.025, k1)), int(stats.poisson.ppf(0.975, k1))]}
+            "intervallo_atteso_se_nulla_cambia": fascia_compatibile(k1)}
 
 
 def dispersione(conteggi):
-    """Test del chi quadro: gli anni variano più di quanto il caso spieghi?"""
+    """Test del chi quadro: gli anni variano più (p_value) o meno (p_meno) di quanto il caso spieghi?
+
+    potenza_varianza_doppia_su100: quante volte su 100 il test se ne accorgerebbe se la variabilità
+    vera fosse il doppio di quella di Poisson (approssimazione: il chi quadro si allarga dello
+    stesso fattore).
+    """
     media = sum(conteggi) / len(conteggi)
     chi2 = sum((x - media) ** 2 / media for x in conteggi)
-    return {"media": round(media, 1), "chi2": round(chi2, 2), "gdl": len(conteggi) - 1,
-            "p_value": round(float(stats.chi2.sf(chi2, len(conteggi) - 1)), 3)}
+    gdl = len(conteggi) - 1
+    soglia = stats.chi2.ppf(0.95, gdl)
+    return {"media": round(media, 1), "chi2": round(chi2, 2), "gdl": gdl,
+            "p_value": round(float(stats.chi2.sf(chi2, gdl)), 3),
+            "p_meno": round(float(stats.chi2.cdf(chi2, gdl)), 3),
+            "potenza_varianza_doppia_su100": round(float(stats.chi2.sf(soglia / 2, gdl)) * 100)}
+
+
+def tendenza(serie):
+    """Variazione media annua di una serie di conteggi (regressione di Poisson, log-lineare).
+
+    L'errore standard è allargato se gli anni variano più di quanto Poisson preveda
+    (quasi-Poisson), mai ristretto. Restituisce la variazione in % all'anno e il p-value.
+    """
+    anni = np.array([a for a, _ in serie], dtype=float)
+    y = np.array([v for _, v in serie], dtype=float)
+    X = np.column_stack([np.ones_like(anni), anni - anni.mean()])
+    b = np.array([np.log(y.mean()), 0.0])
+    for _ in range(100):
+        mu = np.exp(X @ b)
+        nuovo = np.linalg.solve(X.T @ (mu[:, None] * X), X.T @ (mu * (X @ b) + y - mu))
+        if np.allclose(nuovo, b, rtol=0, atol=1e-12):
+            break
+        b = nuovo
+    mu = np.exp(X @ b)
+    scala = max(1.0, float(((y - mu) ** 2 / mu).sum()) / (len(y) - 2))
+    se = float(np.sqrt(np.linalg.inv(X.T @ (mu[:, None] * X))[1, 1] * scala))
+    p = 2 * float(stats.norm.sf(abs(b[1]) / se))
+    return {"da": int(anni[0]), "a": int(anni[-1]), "pct_anno": round(float(np.expm1(b[1])) * 100, 1),
+            "p_value": round(p, 3), "significativa_5pct": p < 0.05}
+
+
+# La serie della Casa delle donne: dal 2010, come diceva il testo, e negli ultimi dieci anni
+CDD_INIZIO_LUNGA = 2010
+CDD_ANNI_RECENTI = 10
+# Due versioni dello stesso dato sono "alla pari" se pubblicate a ±60 giorni di distanza
+# dalla fine del rispettivo anno
+TOLLERANZA_PARI_GIORNI = 60
 
 
 def calcola(dati):
@@ -83,8 +138,28 @@ def calcola(dati):
             punto |= {"tasso": round(v * f, 3), "ic_basso": round(basso * f, 3), "ic_alto": round(alto * f, 3)}
         serie.setdefault(f"{r['fonte']}:{r['indicatore']}", []).append(punto)
 
+    def alla_pari(fonte, ind, y1, y2):
+        """La versione del dato y1 pubblicata a una distanza dalla fine dell'anno simile a quella di y2.
+
+        I dati provvisori salgono o scendono con le revisioni: confrontare un anno rivisto per
+        due anni con uno rivisto per dieci mesi falsa la variazione.
+        """
+        r2 = next(r for r in interi if (r["fonte"], r["indicatore"], r["anno"]) == (fonte, ind, y2))
+        ritardo = (date.fromisoformat(r2["pubblicato"]) - date(y2, 12, 31)).days
+        bersaglio = date(y1, 12, 31).toordinal() + ritardo
+        versioni = [v for v in dati["versioni"] if (v["fonte"], v["indicatore"], v["anno"]) == (fonte, ind, y1)]
+        if not versioni:
+            return None
+        v = min(versioni, key=lambda v: abs(date.fromisoformat(v["versione"]).toordinal() - bersaglio))
+        if abs(date.fromisoformat(v["versione"]).toordinal() - bersaglio) > TOLLERANZA_PARI_GIORNI:
+            return None
+        return {"valore": int(v["valore"]), "pubblicato": v["versione"], "documento": v["documento"],
+                "pubblicato_a": r2["pubblicato"], "valore_attuale": val(fonte, ind, y1)}
+
     def con_anni(fonte, ind, y1, y2):
-        return {"anni": [y1, y2]} | confronta(val(fonte, ind, y1), val(fonte, ind, y2))
+        pari = alla_pari(fonte, ind, y1, y2) if fonte == "viminale" else None
+        k1 = pari["valore"] if pari else val(fonte, ind, y1)
+        return {"anni": [y1, y2], "alla_pari": pari} | confronta(k1, val(fonte, ind, y2))
 
     confronti = {
         "viminale_donne_uccise": con_anni("viminale", "donne_uccise", v1 - 1, v1),
@@ -103,8 +178,9 @@ def calcola(dati):
 
     partner = [val("istat", "uccise_da_partner_ex", y) for y in ist_anni] + [val("viminale", "uccise_da_partner_ex", y) for y in range(i1 + 1, v1 + 1)]
     donne = [val("istat", "donne_uccise", y) for y in ist_anni]
-    cdd = [int(r["valore"]) for r in interi if r["fonte"] == "casadonne"]
-    media_fem = disp["femminicidi_stima_onu"]["media"]
+    cdd_serie = sorted((r["anno"], int(r["valore"])) for r in interi if r["fonte"] == "casadonne")
+    cdd = [v for _, v in cdd_serie]
+    media_du = disp["donne_uccise"]["media"]
     tasso = lambda k: next(d["tasso"] for d in serie[k] if d["anno"] == i1)
     derivati = {
         "primo_anno_istat": i0, "ultimo_anno_istat": i1, "ultimo_anno_viminale": v1,
@@ -113,18 +189,21 @@ def calcola(dati):
         "reato_periodo": reato["periodo"],
         "reato_partner_non_femminicidio": par - leg,
         "reato_quota_pct": round(leg / du * 100),
+        "reato_quota_partner_pct": round(leg / par * 100),
         "istat_non_classificati": ist("DU") - ist("FEM"),
         "istat_famiglia_coppia": ist("PAR") + ist("PAR2"),
         "istat_altri_autori": ist("DU") - ist("PAR") - ist("PAR2"),
         "tasso_donne_nostro": tasso("istat:donne_uccise"),
         "tasso_partner_nostro": tasso("istat:uccise_da_partner_ex"),
-        "semiampiezza_caso_femminicidi": round((stats.poisson.ppf(0.975, media_fem) - stats.poisson.ppf(0.025, media_fem)) / 2),
+        "semiampiezza_caso_donne": round((stats.poisson.ppf(0.975, media_du) - stats.poisson.ppf(0.025, media_du)) / 2),
         # dal 2021: popolazione dopo la revisione del censimento
         "pop_var_max_pct": round(max(abs(pop[y + 1] - pop[y]) / pop[y] * 100 for y in pop if y >= 2021 and y + 1 in pop), 1),
         "cdd_min": min(cdd), "cdd_max": max(cdd),
         "rischio_anziane_volte": round(float(per_id[f"IST-{i1}-T7584"]["valore"] / per_id[f"IST-{i1}-TDU"]["valore"]), 1),
     }
-    return {"derivati": derivati, "dispersione": disp, "serie": serie, "test_variazioni": confronti}
+    tendenze = {"casadonne_lunga": tendenza([x for x in cdd_serie if x[0] >= CDD_INIZIO_LUNGA]),
+                "casadonne_recente": tendenza(cdd_serie[-CDD_ANNI_RECENTI:])}
+    return {"derivati": derivati, "dispersione": disp, "serie": serie, "test_variazioni": confronti, "tendenze": tendenze}
 
 
 if __name__ == "__main__":
