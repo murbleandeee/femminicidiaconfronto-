@@ -3,7 +3,7 @@
   "name": "femminicidi-contati-per-bene",
   "title": "Femminicidi, contati per bene",
   "description": "Quante donne vengono uccise in Italia e quanti di questi omicidi sono femminicidi, secondo l'Istat, il Ministero dell'Interno, Non Una di Meno, la Casa delle donne di Bologna ed Eures. Ogni numero ha accanto la sua fonte, la data di pubblicazione e le sue regole.",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "created": "2026-11-28",
   "homepage": "https://murbleandeee.github.io/femminicidiaconfronto-/",
   "keywords": ["femminicidi", "violenza di genere", "omicidi", "Italia", "Istat", "Ministero dell'Interno", "dati aperti"],

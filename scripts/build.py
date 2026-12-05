@@ -257,6 +257,7 @@ def modello(d, calc):
         "asse_max": asse_max, "pannelli": pannelli, "anno_scelto": ai if ai in anni_confronto else anni_confronto[-1],
         "grafico": grafico, "tabella_serie": tabella_serie, "cdd": cdd, "max_cdd": max_cdd,
         "racconti": racconti, "tv": confronti["viminale_donne_uccise"],
+        "tendenze": calc["tendenze"], "disp": calc["dispersione"],
         "versioni": versioni, "esempio": esempio,
         "esempio_istat": esempio_istat, "nomi_indicatori": nomi_indicatori,
         "barre_reato": barre_reato, "max_reato": max_reato, "ultimo_reato": ultimo_reato,
@@ -303,7 +304,7 @@ def main():
         raise SystemExit(f"Build fermata: {e}") from None
 
     env = Environment(loader=FileSystemLoader(ROOT / "site"), autoescape=True, undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
-    env.filters |= {"n": numero, "mese": mese, "giorno": giorno, "periodo": periodo, "quota": quota}
+    env.filters |= {"del_": lambda v: del_(v) + v, "n": numero, "mese": mese, "giorno": giorno, "periodo": periodo, "quota": quota}
     pacchetto = d["pacchetto"]
     pagina = env.get_template("index.html.j2").render(
         **m, csp=CSP if args.pubblica else None, url=args.url, pacchetto=pacchetto,

@@ -1,7 +1,9 @@
 """I calcoli statistici, confrontati con valori noti e calcolabili a mano."""
+from datetime import date
+
 import pytest
 
-from calcoli import DatiIncoerenti, calcola, confronta, dispersione, garwood
+from calcoli import DatiIncoerenti, calcola, confronta, dispersione, garwood, tendenza
 from dati import carica
 
 
@@ -59,3 +61,34 @@ def test_dati_incoerenti_fermano_i_calcoli():
             r["valore"] += 1  # la scomposizione dei femminicidi non torna più
     with pytest.raises(DatiIncoerenti):
         calcola(d)
+
+
+@pytest.mark.parametrize("k1", [5, 30, 61, 96, 119, 200])
+def test_fascia_e_verdetto_coincidono(k1):
+    # Un valore è fuori dalla fascia blu se e solo se il test dice che il cambiamento è reale
+    basso, alto = confronta(k1, k1)["intervallo_atteso_se_nulla_cambia"]
+    for k2 in range(0, 3 * k1 + 30):
+        assert (basso <= k2 <= alto) == (not confronta(k1, k2)["significativa_5pct"]), (k1, k2)
+
+
+def test_tendenza_serie_costante():
+    r = tendenza([(a, 100) for a in range(2010, 2020)])
+    assert r["pct_anno"] == 0.0
+    assert not r["significativa_5pct"]
+
+
+def test_tendenza_serie_geometrica():
+    # Un calo esatto del 5% all'anno viene ritrovato
+    r = tendenza([(a, 1000 * 0.95 ** (a - 2000)) for a in range(2000, 2015)])
+    assert r["pct_anno"] == pytest.approx(-5.0, abs=0.05)
+    assert r["significativa_5pct"]
+
+
+def test_confronto_viminale_alla_pari():
+    # Il dato 2025 (ottobre 2026) va confrontato con il 2024 com'era a ottobre 2025, non con quello rivisto dopo
+    c = calcola(carica())["test_variazioni"]["viminale_donne_uccise"]
+    pari = c["alla_pari"]
+    assert pari is not None
+    assert c["da"] == pari["valore"]
+    ritardo = lambda iso, anno: (date.fromisoformat(iso) - date(anno, 12, 31)).days
+    assert abs(ritardo(pari["pubblicato"], c["anni"][0]) - ritardo(pari["pubblicato_a"], c["anni"][1])) <= 60
